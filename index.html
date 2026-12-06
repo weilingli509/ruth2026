@@ -1,5 +1,167 @@
-const CONFIG = {
-  GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbz44TrrbrFQw7kOJCiJPI7dEA6tRshacRvCAzAZywpplm6oPxv4TaMian7PmHDu_G7zUg/exec",
-  STORYBOOK_URL: "",
-  FLOW_VIDEO_URL: ""
-};
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 數位天后宮｜祝 Google 界媽祖娘娘 葉中如 Ruth 老師 12/08 生日快樂</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       2026 數位天后宮｜曜石黑 × 暖陽橘 3D 玻璃擬態核心樣式
+       ========================================================= */
+    :root {
+      --bg-obsidian: #0a0a0f;
+      --orange-main: #ff6b00;
+      --orange-bright: #ff8c1a;
+      --gold-accent: #fbbf24;
+      --glass-bg: rgba(24, 20, 28, 0.68);
+      --glass-border: rgba(255, 138, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 背景動態橘金極光與 3D 透視微光網格 (全設 pointer-events: none 絕不擋點擊) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 107, 0, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(251, 191, 36, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(234, 88, 12, 0.18), transparent 50%),
+        #0a0a0f;
+    }
+
+    .grid-floor {
+      position: fixed;
+      bottom: -15vh;
+      left: -20vw;
+      width: 140vw;
+      height: 55vh;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 122, 0, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 122, 0, 0.12) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: perspective(500px) rotateX(62deg);
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 85%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 85%);
+    }
+
+    /* 3D 玻璃擬態卡片 */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 200, 140, 0.15);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 140, 26, 0.55);
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(255, 107, 0, 0.16),
+        inset 0 1px 0 rgba(255, 220, 160, 0.25);
+    }
+
+    /* 暖陽橘 3D 立體按鈕 */
+    .btn-orange {
+      background: linear-gradient(135deg, #ff7a00 0%, #ea580c 100%);
+      color: #fff;
+      font-weight: 800;
+      border: 1px solid rgba(255, 220, 160, 0.45);
+      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.35);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 107, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .btn-orange:active { transform: translateY(1px); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fde68a;
+      border: 1px solid rgba(255, 150, 50, 0.35);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-glass:hover {
+      background: rgba(255, 122, 0, 0.18);
+      border-color: rgba(255, 165, 60, 0.75);
+      color: #fff;
+    }
+
+    /* 佛光普照動態放射光束 (置於中如Q.jpg後方，完全不遮擋原圖) */
+    .halo-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .buddha-rays {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 140, 0, 0.38) 0deg 10deg,
+        rgba(251, 191, 36, 0.05) 10deg 20deg
+      );
+      filter: blur(2px);
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      mask-image: radial-gradient(circle, black 36%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, black 36%, transparent 72%);
+    }
+    .halo-ring {
+      position: absolute;
+      width: 225px;
+      height: 225px;
+      border-radius: 50%;
+      border: 2px dashed rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 45px rgba(255, 107, 0, 0.45), inset 0 0 28px rgba(251, 191, 36, 0.25);
+      animation: spinReverse 30s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-avatar-box {
+      position: relative;
+      z-index: 5;
+      width: 180px;
+      height: 180px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 3px solid #ff8c1a;
+      box-shadow: 0 0 36px rgba(255, 107, 0, 0.6), 0 14px 30px rgba(0, 0, 0, 0.65);
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY
