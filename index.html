@@ -54,6 +54,27 @@
         '</svg>'
       );
     };
+
+    // 第二殿「葉中如老師專業照.jpg」多副檔名與插畫備援
+    window.handleProPhotoError = function(img) {
+      const fallbacks = ['葉中如老師專業照.JPG', '葉中如老師專業照.png', '中如Q.jpg'];
+      const tried = Number(img.dataset.tried || 0);
+      if (tried < fallbacks.length) {
+        img.dataset.tried = tried + 1;
+        img.src = fallbacks[tried];
+        return;
+      }
+      img.onerror = null;
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">' +
+          '<rect width="200" height="240" rx="18" fill="#F8FAFC"/>' +
+          '<circle cx="100" cy="76" r="34" fill="#F6C89F" stroke="#0F172A" stroke-width="2.5"/>' +
+          '<path d="M68 72 C74 42 126 42 132 72 C118 58 84 58 68 72 Z" fill="#1E293B"/>' +
+          '<path d="M68 122 L132 122 L138 220 L62 220 Z" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>' +
+          '<text x="100" y="176" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="900">葉中如老師專業照</text>' +
+        '</svg>'
+      );
+    };
   </script>
   <style>
     :root {
@@ -767,7 +788,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-sm font-bold text-amber-200 mb-1">您的稱呼 / 姓名 *</label>
-                  <input id="wish-name" type="text" required placeholder="例如：Sophie" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-medium border border-sky-200 text-base" />
+                  <input id="wish-name" type="text" required oninput="updateLivePixarPrompt()" placeholder="例如：Sophie" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-medium border border-sky-200 text-base" />
                 </div>
                 <div>
                   <label class="block text-sm font-bold text-amber-200 mb-1">學校 / 社群單位 *</label>
@@ -776,44 +797,79 @@
               </div>
 
               <div>
-                <label class="block text-sm font-bold text-amber-200 mb-1">最想跟中如老師一起去哪裡 Hang out？ *</label>
-                <input id="wish-hangout" type="text" required placeholder="例如：一起在陽光灑落的獨立咖啡廳喝手沖聊 AI！" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-medium border border-sky-200 text-base mb-2" />
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="fillHangout('跟 Martina 老師一樣去台北看站立喜劇大笑一場')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ 台北看站立喜劇</button>
-                  <button type="button" onclick="fillHangout('在陽光灑落的獨立咖啡廳一起喝咖啡聊 AI')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ 咖啡廳聊 AI</button>
-                  <button type="button" onclick="fillHangout('在台灣海岸線環島美食之旅大啖小吃')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ 環島美食之旅</button>
+                <label class="block text-sm font-bold text-amber-200 mb-1">最想跟中如老師一起去哪裡 hangout？或者最想請老師開什麼課程？ *</label>
+                <input id="wish-hangout" type="text" required oninput="updateLivePixarPrompt()" placeholder="點選下方爆笑敲碗標籤，或自由輸入想去的地點／想聽的課！" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-medium border border-sky-200 text-base mb-2" />
+
+                <div class="space-y-1.5">
+                  <div class="text-[11px] font-bold text-sky-200">🥂 夢幻 Hang out 出遊選項：</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="fillHangout('跟 Martina 老師一樣去台北看站立喜劇大笑一場')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ 🎤 台北看站立喜劇</button>
+                    <button type="button" onclick="fillHangout('在陽光灑落的獨立咖啡廳一起喝手沖聊 AI')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ ☕ 咖啡廳喝手沖聊 AI</button>
+                    <button type="button" onclick="fillHangout('在台灣海岸線環島美食之旅大啖小吃')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ 🦞 環島美食之旅</button>
+                  </div>
+
+                  <div class="text-[11px] font-bold text-amber-300 pt-1">🎓 敲碗請中如老師開的爆笑神課（投資理財／馬拉松／減壓）：</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="fillHangout('敲碗開課：《財富自由才能優雅放生學生》教師 ETF 躺平理財實戰班')" class="px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/60 text-xs font-bold transition">+ 💰 《財富自由才能優雅放生學生》理財班</button>
+                    <button type="button" onclick="fillHangout('敲碗開課：《比改考卷更好賺》睡後收入與提早退休超前部署課')" class="px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/60 text-xs font-bold transition">+ 📈 《比改考卷更好賺》睡後收入課</button>
+                    <button type="button" onclick="fillHangout('敲碗開課：《心情不好還是要去跑步！》氣到內傷不如跑全馬破 PB 燃脂排毒班')" class="px-2.5 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500 text-emerald-200 hover:text-white border border-emerald-300/60 text-xs font-bold transition">+ 🏃‍♀️ 《氣到內傷不如跑馬拉松》破 PB 特訓班</button>
+                    <button type="button" onclick="fillHangout('敲碗開課：《練好核心才不會被氣暈》教師馬拉松配速與眼球管理養生課')" class="px-2.5 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500 text-emerald-200 hover:text-white border border-emerald-300/60 text-xs font-bold transition">+ 💪 《練好核心才不會被氣暈》運動養生課</button>
+                    <button type="button" onclick="fillHangout('敲碗開課：《電腦不會爆炸但老師快爆炸》AI 光速備課準時下班術')" class="px-2.5 py-1 rounded-full bg-sky-900/90 hover:bg-amber-500 text-amber-200 hover:text-white border border-amber-300/40 text-xs font-bold transition">+ 💻 《電腦不爆炸》AI 光速下班課</button>
+                  </div>
                 </div>
               </div>
 
               <div>
                 <label class="block text-sm font-bold text-amber-200 mb-1">獻給中如老師 12/08 的生日祝福 *</label>
-                <textarea id="wish-blessing" rows="2" required placeholder="例如：祝中如老師永遠 18 歲、笑容燦爛、健康平安！" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-medium border border-sky-200 text-base"></textarea>
+                <textarea id="wish-blessing" rows="2" required oninput="updateLivePixarPrompt()" placeholder="例如：祝中如老師永遠 18 歲、馬拉松破 PB、財富自由天天開心！" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-medium border border-sky-200 text-base"></textarea>
               </div>
 
+              <!-- Step 1：下載中如老師專業照 ＋ 即時生成皮克斯 3D 合照咒語 -->
+              <div class="p-3.5 rounded-xl bg-white/10 border border-amber-300/50 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black text-amber-300">🎨 Step 1｜下載老師專業照 ＋ 複製專屬皮克斯 3D 合照咒語</span>
+                  <span id="copy-toast" style="display:none;" class="text-xs font-black text-emerald-300">✨ 已複製咒語！</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 items-center">
+                  <!-- 左：葉中如老師專業照預覽與下載 -->
+                  <div class="flex sm:flex-col items-center gap-2 bg-white/95 p-2 rounded-xl text-slate-900 shrink-0 w-full sm:w-28">
+                    <img id="ruth-pro-photo" src="葉中如老師專業照.jpg" alt="葉中如老師專業照" onerror="handleProPhotoError(this)" class="w-16 h-20 sm:w-24 sm:h-28 object-cover object-top rounded-lg border border-slate-300 bg-white" />
+                    <a href="葉中如老師專業照.jpg" download="葉中如老師專業照.jpg" class="btn-ocean text-[11px] px-2.5 py-1.5 rounded-lg text-center w-full">
+                      📥 下載老師照
+                    </a>
+                  </div>
+                  <!-- 右：自動隨選單變換場景的皮克斯咒語 -->
+                  <div class="flex-1 w-full space-y-2">
+                    <p class="text-[11px] text-sky-100 leading-snug">下載左方老師照片後，複製下方自動生成的咒語，前往 Gemini 貼上<strong>「老師照＋您的個人照」</strong>即可生出超萌雙人 Q 版圖！</p>
+                    <textarea id="pixar-prompt-box" readonly rows="3" class="w-full p-2 rounded-lg bg-slate-950/70 text-amber-100 text-xs border border-amber-300/40 font-mono"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="copyPixarPrompt()" class="btn-gold px-3 py-1.5 rounded-lg text-xs">📋 一鍵複製皮克斯咒語</button>
+                      <a href="https://gemini.google.com/" target="_blank" class="btn-ivory px-3 py-1.5 rounded-lg text-xs inline-flex items-center gap-1">✨ 開啟 Gemini 生圖 ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2：上傳生好的皮克斯 Q 版圖或個人照回傳雲端 -->
               <div class="p-3 rounded-xl bg-black/25 border border-dashed border-amber-300/60 flex items-center gap-3">
                 <div class="w-16 h-16 rounded-xl bg-white/95 flex items-center justify-center shrink-0 overflow-hidden text-xs text-slate-500 font-bold text-center">
-                  <span id="wish-photo-placeholder">選傳<br>頭像</span>
+                  <span id="wish-photo-placeholder">Step 2<br>傳成品</span>
                   <img id="wish-photo-preview" style="display:none;" class="w-full h-full object-cover" />
                 </div>
                 <div class="flex-1">
+                  <div class="text-xs font-black text-amber-200 mb-1">📸 Step 2｜上傳剛生好的皮克斯 Q 版合照（選填）</div>
                   <input id="wish-photo-input" type="file" accept="image/*" onchange="handleWishPhotoUpload(event)" class="block w-full text-xs text-sky-100 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-white cursor-pointer" />
-                  <p id="wish-scan-status" class="text-xs text-sky-200 mt-1">可選傳個人照或 Q 版頭像（自動壓縮傳送至雲端）</p>
+                  <p id="wish-scan-status" class="text-[11px] text-sky-200 mt-1">上傳後將自動壓縮收錄至雲端後台，並秀在右方祝福榜！</p>
                 </div>
               </div>
 
               <button id="wish-submit-btn" type="submit" class="btn-gold w-full py-3 rounded-xl text-base">
-                🏮 蓋印送出祈願祝福（同步連線雲端試算表）
+                🏮 蓋印送出祈願與 Q 版圖（同步連線雲端試算表）
               </button>
             </form>
 
-            <div id="wish-success-card" style="display:none;" class="mt-4 p-4 rounded-xl bg-amber-50 text-slate-900 border border-amber-400">
-              <div class="font-black text-[#07263C] mb-1">✅ 祈願文疏已成功送達雲端試算表！</div>
-              <p class="text-xs text-slate-600 mb-2">同時為您附上專屬皮克斯 3D 雙人合照咒語，可一鍵複製至 Gemini 試玩：</p>
-              <textarea id="pixar-prompt-box" readonly rows="3" class="w-full p-2 rounded-lg bg-white text-xs border border-amber-300 mb-2"></textarea>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="copyPixarPrompt()" class="btn-gold px-3 py-1.5 rounded-lg text-xs">📋 複製皮克斯咒語</button>
-                <span id="copy-toast" style="display:none;" class="text-xs font-bold text-emerald-700 self-center">✨ 已複製！</span>
-              </div>
+            <div id="wish-success-card" style="display:none;" class="mt-4 p-3.5 rounded-xl bg-amber-50 text-slate-900 border border-amber-400">
+              <div class="font-black text-[#07263C]">✅ 祈願文疏已成功送達雲端試算表並登錄右方祝福榜！</div>
             </div>
           </div>
 
@@ -1879,7 +1935,9 @@
       const banner = document.getElementById('incense-complete-banner');
       if (banner) banner.style.display = 'none';
     }
+  </script>
 
+  <script>
     /* =========================================================
        5. 第 2 殿：祈願文疏 GAS 雲端串接 ＆ 6 張典藏打卡牆
        ========================================================= */
@@ -1889,40 +1947,63 @@
     function fillHangout(text) {
       const input = document.getElementById('wish-hangout');
       if (input) input.value = text;
+      updateLivePixarPrompt();
       playTone(620, 0.07, 'sine', 0.08);
     }
+
+    function buildPixarPrompt(name, hangout, blessing) {
+      const who = (name && name.trim()) ? name.trim() : 'Sophie';
+      const topic = (hangout && hangout.trim()) ? hangout.trim() : '在陽光灑落的獨立咖啡廳一起喝手沖聊 AI';
+      const wish = (blessing && blessing.trim()) ? blessing.trim() : '12/08 生日快樂！永遠 18 歲！';
+
+      let sceneDesc = `hanging out happily together (${topic})`;
+      if (/理財|財富自由|睡後收入|ETF|退休/.test(topic)) {
+        sceneDesc = `in a humorous luxury Pixar classroom teaching "${topic}", with cute 3D rising golden stock charts, piggy banks, and coffee cups floating around`;
+      } else if (/馬拉松|跑步|破 PB|核心|運動/.test(topic)) {
+        sceneDesc = `running a joyful sunny marathon together wearing marathon bibs "1208", energetic sporty vibe for "${topic}", crossing a finish line with confetti`;
+      } else if (/開課|課程|工作坊|下班/.test(topic)) {
+        sceneDesc = `in a vibrant creative Google-colored workshop enjoying the class "${topic}" together, relaxed and laughing`;
+      }
+
+      return `請參考我上傳的兩張人物照片（其中短髮、身穿黑白直條紋無袖上衣與白色運動手錶的是葉中如 Ruth 老師，另一張是 ${who}），將我們兩位轉繪成 Pixar 皮克斯 3D 可愛動畫角色同框合照！場景設定：${sceneDesc}。兩人笑容燦爛比讚，旁有精緻「12/08 Happy Birthday」慶生小掛旗，溫暖電影級光影、高細節 3D 渲染。（祝福心意：${wish}）`;
+    }
+
+    window.updateLivePixarPrompt = function() {
+      const box = document.getElementById('pixar-prompt-box');
+      if (!box) return;
+      const name = (document.getElementById('wish-name')?.value || '').trim();
+      const hangout = (document.getElementById('wish-hangout')?.value || '').trim();
+      const blessing = (document.getElementById('wish-blessing')?.value || '').trim();
+      box.value = buildPixarPrompt(name, hangout, blessing);
+    };
 
     function handleWishPhotoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const statusEl = document.getElementById('wish-scan-status');
-      statusEl.textContent = '⏳ 正在壓縮處理照片...';
+      statusEl.textContent = '⏳ 正在壓縮處理您的皮克斯 Q 版美照...';
       const reader = new FileReader();
       reader.onload = function(ev) {
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          const maxDim = 320;
+          const maxDim = 420;
           let w = img.width, h = img.height;
           if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
           else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
           canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
           const preview = document.getElementById('wish-photo-preview');
           const ph = document.getElementById('wish-photo-placeholder');
           preview.src = uploadedPhotoBase64;
           preview.style.display = 'block';
           ph.style.display = 'none';
-          statusEl.textContent = '✅ 照片已就緒！將隨祈願卡一併送出';
+          statusEl.textContent = '✅ Q 版美照已就緒！送出後將收錄後台並秀在祝福榜！';
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
-    }
-
-    function buildPixarPrompt(name, hangout, blessing) {
-      return `Pixar 3D animation style, warm cinematic lighting. Teacher Ruth (a cheerful, warm Taiwanese female educator with shoulder-length dark hair and bright smile) and ${name} are hanging out together: ${hangout}. Joyful birthday celebration vibe, holding a small "12/08 Happy Birthday" card, "${blessing}", ultra-detailed 3D render, heartwarming atmosphere.`;
     }
 
     async function submitWishForm(event) {
@@ -1936,6 +2017,7 @@
       btn.disabled = true;
       btn.textContent = '⏳ 正在傳送祝福至 GEG天后宮雲端...';
 
+      const promptText = buildPixarPrompt(name, hangout, blessing);
       const newEntry = {
         timestamp: new Date().toLocaleString('zh-TW'),
         name,
@@ -1945,7 +2027,6 @@
         photo: uploadedPhotoBase64
       };
 
-      // 先即時更新前端祈願榜與本地備份
       wishFeedItems.unshift(newEntry);
       try {
         const saved = JSON.parse(localStorage.getItem('geg_wishes_local_2026') || '[]');
@@ -1954,9 +2035,8 @@
       } catch (e) {}
       renderWishFeed();
 
-      // 產生專屬皮克斯咒語
-      const promptText = buildPixarPrompt(name, hangout, blessing);
-      document.getElementById('pixar-prompt-box').value = promptText;
+      // 更新專屬皮克斯咒語並顯示送出成功提示
+      document.getElementById('pixar-prompt-box').value = buildPixarPrompt(name, hangout, blessing);
       document.getElementById('wish-success-card').style.display = 'block';
 
       // 同步 POST 至 Google Apps Script
@@ -1985,9 +2065,10 @@
       playBellChime();
       launchConfetti(65);
       btn.disabled = false;
-      btn.textContent = '🏮 蓋印送出祈願祝福（同步連線雲端試算表）';
+      btn.textContent = '🏮 蓋印送出祈願與 Q 版圖（同步連線雲端試算表）';
       document.getElementById('case-number-display').textContent = 'GEG-1208-' + String(Math.floor(100 + Math.random() * 899));
       document.getElementById('wish-form').reset();
+      updateLivePixarPrompt();
       document.getElementById('wish-photo-preview').style.display = 'none';
       document.getElementById('wish-photo-placeholder').style.display = 'inline';
       uploadedPhotoBase64 = '';
@@ -1995,6 +2076,7 @@
 
     function copyPixarPrompt() {
       const box = document.getElementById('pixar-prompt-box');
+      if (!box.value) updateLivePixarPrompt();
       box.select();
       box.setSelectionRange(0, 99999);
       document.execCommand('copy');
@@ -2004,27 +2086,54 @@
       setTimeout(() => { toast.style.display = 'none'; }, 2200);
     }
 
+    window.previewWishPhoto = function(idx) {
+      const item = wishFeedItems[idx];
+      if (!item || !item.photo) return;
+      document.getElementById('lb-img').src = item.photo;
+      document.getElementById('lb-tag').textContent = '皮克斯 3D 祝壽合照';
+      document.getElementById('lb-caption').textContent = item.blessing || '';
+      document.getElementById('lb-author').textContent = `${item.name}｜${item.hangout || ''}`;
+      document.getElementById('lb-likes').textContent = '💖';
+      document.getElementById('lightbox-modal').style.display = 'flex';
+    };
+
     function renderWishFeed() {
       const list = document.getElementById('wish-feed-list');
       if (!list) return;
       document.getElementById('live-wish-count').textContent = String(128 + wishFeedItems.length);
-      list.innerHTML = wishFeedItems.map(item => {
+      list.innerHTML = wishFeedItems.map((item, idx) => {
         const safeName = escapeHtml(item.name || 'Sophie');
         const safeSchool = escapeHtml(item.school || item.unit || 'GEG 夥伴');
         const safeHangout = escapeHtml(item.hangout || item.wish || '');
         const safeBlessing = escapeHtml(item.blessing || item.message || '');
+        const hasPhoto = item.photo && String(item.photo).startsWith('data:image');
+        const isCourse = /開課|課程|理財|馬拉松|班/.test(safeHangout);
         return `
-          <div class="p-3.5 rounded-xl bg-white border border-amber-200 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="font-black text-[#07263C] text-sm sm:text-base">🌟 ${safeName} <span class="text-xs font-bold text-slate-500">｜${safeSchool}</span></div>
-              <span class="px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold">准予立案</span>
+          <div class="p-3.5 rounded-xl bg-white border border-amber-200 shadow-sm flex gap-3 items-start">
+            ${hasPhoto ? `<img src="${item.photo}" onclick="previewWishAvatar(${idx})" title="點擊放大欣賞" class="w-16 h-16 rounded-xl object-cover border-2 border-amber-300 shrink-0 cursor-pointer hover:scale-105 transition" />` : ''}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="font-black text-[#07263C] text-sm sm:text-base truncate">🌟 ${safeName} <span class="text-xs font-bold text-slate-500">｜${safeSchool}</span></div>
+                <span class="px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold shrink-0">准予立案</span>
+              </div>
+              ${safeHangout ? `<div class="text-xs font-bold text-amber-800 mb-1">${isCourse ? '🎓 敲碗神課：' : '🥂 想一起去：'}${safeHangout}</div>` : ''}
+              <p class="text-sm text-slate-700 font-medium">${safeBlessing}</p>
             </div>
-            ${safeHangout ? `<div class="text-xs font-bold text-amber-800 mb-1">🥂 想一起去：${safeHangout}</div>` : ''}
-            <p class="text-sm text-slate-700 font-medium">${safeBlessing}</p>
           </div>
         `;
       }).join('');
     }
+
+    window.previewWishAvatar = function(idx) {
+      const item = wishFeedItems[idx];
+      if (!item || !item.photo) return;
+      document.getElementById('lb-img').src = item.photo;
+      document.getElementById('lb-tag').textContent = '皮克斯 Q 版祝壽合照';
+      document.getElementById('lb-caption').textContent = item.blessing || '';
+      document.getElementById('lb-author').textContent = `祈願教師：${item.name}｜${item.school || ''}`;
+      document.getElementById('lb-likes').textContent = '88';
+      document.getElementById('lightbox-modal').style.display = 'flex';
+    };
 
     async function fetchGasWishes() {
       try {
@@ -2034,6 +2143,7 @@
         }
       } catch (e) {}
       renderWishFeed();
+      updateLivePixarPrompt();
 
       if (!CONFIG.GAS_URL) return;
       try {
@@ -2046,7 +2156,8 @@
             name: (r.name || 'Sophie').replace(/瑋玲|偉綾/g, 'Sophie'),
             school: r.school || r.unit || 'GEG 教育夥伴',
             hangout: r.hangout || r.wish || '',
-            blessing: r.blessing || r.message || '祝中如老師 12/08 生日快樂！'
+            blessing: r.blessing || r.message || '祝中如老師 12/08 生日快樂！',
+            photo: r.photo || ''
           }));
           wishFeedItems = [...normalized, ...wishFeedItems.slice(0, 2)];
           renderWishFeed();
@@ -2100,6 +2211,7 @@
 
     window.likeCurrentLightbox = function() {
       const m = DEFAULT_MEMORIES[currentLightboxIdx];
+      if (!m) return;
       m.currentLikes = (m.currentLikes || m.likes) + 1;
       document.getElementById('lb-likes').textContent = m.currentLikes;
       const cardNum = document.getElementById('mem-like-num-' + currentLightboxIdx);
@@ -2111,7 +2223,9 @@
       } catch (e) {}
       playTone(880, 0.12, 'triangle', 0.12);
     };
+  </script>
 
+  <script>
     /* =========================================================
        6. 第 3 殿（奇幻之旅）＆ 第 4 殿（3D 慶生繪本閣）
        ========================================================= */
@@ -3162,6 +3276,7 @@
     // 啟動初始化所有 7 大殿堂
     window.addEventListener('DOMContentLoaded', () => {
       initBlessingDrag();
+      updateLivePixarPrompt();
       fetchGasWishes();
       renderMemoryWall();
       initVideoAndStorybookConfig();
