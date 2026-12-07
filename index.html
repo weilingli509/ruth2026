@@ -4,78 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026 GEG天后宮｜祝 葉中如 Ruth 老師 12/08 生日快樂</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 思源宋體 & 思源黑體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-  <!-- jsPDF 用於動態產製 15 頁 A4《中如開示金句寶典》PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <script>
-    // 圖片智慧備援：GEG Logo、Q版中如老師、專業照與雲端硬碟縮圖自動容錯
-    window.GEG_SVG_DATA = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect width="120" height="120" rx="26" fill="#ffffff" stroke="#fbbf24" stroke-width="5"/>
-        <path d="M22 38 Q42 30 60 40 L60 88 Q42 78 22 86 Z" fill="#4285F4"/>
-        <path d="M98 38 Q78 30 60 40 L60 88 Q78 78 98 86 Z" fill="#EA4335"/>
-        <path d="M28 32 Q45 25 60 36 L60 42 Q45 32 28 39 Z" fill="#FBBC05"/>
-        <path d="M92 32 Q75 25 60 36 L60 42 Q75 32 92 39 Z" fill="#34A853"/>
-        <text x="60" y="108" font-family="Arial,sans-serif" font-weight="900" font-size="22" text-anchor="middle" fill="#1e293b">GEG</text>
-      </svg>
-    `);
-
-    window.RUTH_Q_SVG_DATA = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-        <rect width="240" height="240" fill="#fffbeb"/>
-        <circle cx="120" cy="120" r="102" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 6"/>
-        <path d="M75 185 Q120 165 165 185 L175 235 L65 235 Z" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
-        <circle cx="120" cy="108" r="46" fill="#fde68a" stroke="#1e293b" stroke-width="4"/>
-        <path d="M72 102 Q75 52 122 54 Q168 54 168 102 Q152 78 120 80 Q88 78 72 102 Z" fill="#1e293b"/>
-        <circle cx="103" cy="108" r="6" fill="#1e293b"/>
-        <circle cx="137" cy="108" r="6" fill="#1e293b"/>
-        <path d="M102 126 Q120 144 138 126" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
-        <text x="192" y="160" font-size="34">👍</text>
-      </svg>
-    `);
+    // 圖片雙向大小寫自動容錯（支援 LINE / Safari / Chrome 所有瀏覽器）
+    window.GEG_SVG_DATA = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#ffffff" stroke="#fbbf24" stroke-width="5"/><path d="M22 38 Q42 30 60 40 L60 88 Q42 78 22 86 Z" fill="#4285F4"/><path d="M98 38 Q78 30 60 40 L60 88 Q78 78 98 86 Z" fill="#EA4335"/><path d="M28 32 Q45 25 60 36 L60 42 Q45 32 28 39 Z" fill="#FBBC05"/><path d="M92 32 Q75 25 60 36 L60 42 Q75 32 92 39 Z" fill="#34A853"/><text x="60" y="108" font-family="Arial,sans-serif" font-weight="900" font-size="22" text-anchor="middle" fill="#1e293b">GEG</text></svg>');
+    window.RUTH_Q_SVG_DATA = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#fffbeb"/><circle cx="120" cy="120" r="102" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 6"/><path d="M75 185 Q120 165 165 185 L175 235 L65 235 Z" fill="#facc15" stroke="#1e293b" stroke-width="4"/><circle cx="120" cy="108" r="46" fill="#fde68a" stroke="#1e293b" stroke-width="4"/><path d="M72 102 Q75 52 122 54 Q168 54 168 102 Q152 78 120 80 Q88 78 72 102 Z" fill="#1e293b"/><circle cx="103" cy="108" r="6" fill="#1e293b"/><circle cx="137" cy="108" r="6" fill="#1e293b"/><path d="M102 126 Q120 144 138 126" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><text x="192" y="160" font-size="34">👍</text></svg>');
 
     window.handleGegLogoError = function(img) {
-      if (!img.dataset.triedUpper) {
-        img.dataset.triedUpper = "1";
-        img.src = "GEG.PNG";
-      } else {
-        img.onerror = null;
-        img.src = window.GEG_SVG_DATA;
-      }
+      if (!img.dataset.triedUpper) { img.dataset.triedUpper = "1"; img.src = "GEG.PNG"; }
+      else { img.onerror = null; img.src = window.GEG_SVG_DATA; }
     };
-
     window.handleHeroImgError = function(img) {
+      if (!img.dataset.triedAlt) { img.dataset.triedAlt = "1"; img.src = "中如Q.JPG"; }
+      else { img.onerror = null; img.src = window.RUTH_Q_SVG_DATA; }
+    };
+    window.handleProPhotoError = function(img) {
+      if (!img.dataset.triedUpper) { img.dataset.triedUpper = "1"; img.src = "葉中如老師專業照.JPG"; }
+      else { img.onerror = null; img.src = window.RUTH_Q_SVG_DATA; }
+    };
+    window.handleStaticMemError = function(img) {
+      var cur = img.getAttribute("src") || "";
       if (!img.dataset.triedAlt) {
         img.dataset.triedAlt = "1";
-        img.src = "中如Q.JPG";
+        img.src = cur.indexOf(".JPG") !== -1 ? cur.replace(".JPG", ".jpg") : cur.replace(".jpg", ".JPG");
       } else {
         img.onerror = null;
-        img.src = window.RUTH_Q_SVG_DATA;
+        var title = img.getAttribute("alt") || "GEG 典藏回憶";
+        img.src = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#fef3c7"/><circle cx="200" cy="110" r="48" fill="#fbbf24"/><text x="200" y="122" font-size="42" text-anchor="middle">📸</text><text x="200" y="205" font-size="18" font-weight="bold" fill="#78350f" text-anchor="middle">' + title + '</text></svg>');
       }
     };
-
-    window.handleProPhotoError = function(img) {
-      if (!img.dataset.triedUpper) {
-        img.dataset.triedUpper = "1";
-        img.src = "葉中如老師專業照.JPG";
-      } else {
-        img.onerror = null;
-        img.src = window.RUTH_Q_SVG_DATA;
-      }
-    };
-
-    // Google Drive 雲端照片跨瀏覽器備援顯示
     window.handleCloudPhotoError = function(img, driveUrl) {
       if (!img.dataset.triedLh3) {
         img.dataset.triedLh3 = "1";
-        const srcStr = (driveUrl || img.src || "");
-        const idMatch = srcStr.match(/(?:id=|\/d\/)([a-zA-Z0-9_-]{15,})/);
+        var srcStr = (driveUrl || img.src || "");
+        var idMatch = srcStr.match(/(?:id=|\/d\/)([a-zA-Z0-9_-]{15,})/);
         if (idMatch && idMatch[1]) {
           img.src = "https://lh3.googleusercontent.com/d/" + idMatch[1] + "=w800";
           return;
@@ -87,11 +54,6 @@
   </script>
 
   <style>
-    :root {
-      --temple-gold: #fbbf24;
-      --temple-navy: #082f49;
-      --temple-red: #b91c1c;
-    }
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background: linear-gradient(135deg, #ea580c 0%, #f97316 45%, #c2410c 100%);
@@ -99,91 +61,28 @@
       color: #1e293b;
       overflow-x: hidden;
     }
-    .serif-title {
-      font-family: 'Noto Serif TC', serif;
-    }
-    /* 主外框：筆電超寬版 vs 手機預覽切換 */
-    #appShell {
-      max-width: 1480px;
-      width: 96%;
-      margin: 0 auto;
-      transition: max-width 0.35s ease;
-    }
-    #appShell.mobile-preview {
-      max-width: 430px;
-      border: 10px solid #0f172a;
-      border-radius: 36px;
-      padding: 8px;
-      background: #ea580c;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.55);
-    }
-
-    /* 首頁暖橘放射佛光背景 */
+    .serif-title { font-family: 'Noto Serif TC', serif; }
+    #appShell { max-width: 1480px; width: 96%; margin: 0 auto; transition: max-width 0.35s ease; }
+    #appShell.mobile-preview { max-width: 430px; border: 10px solid #0f172a; border-radius: 36px; padding: 8px; background: #ea580c; box-shadow: 0 25px 60px rgba(0,0,0,0.55); }
     .hero-sunburst {
       background:
-        repeating-conic-gradient(
-          from 0deg at 22% 52%,
-          rgba(255, 255, 255, 0.24) 0deg 8deg,
-          rgba(251, 146, 60, 0.0) 8deg 18deg
-        ),
+        repeating-conic-gradient(from 0deg at 22% 52%, rgba(255,255,255,0.24) 0deg 8deg, rgba(251,146,60,0) 8deg 18deg),
         linear-gradient(95deg, #fb923c 0%, #f97316 45%, #ea580c 100%);
     }
-
-    /* 燈塔旋轉探照光束 */
-    @keyframes beamSweep {
-      0%, 100% { opacity: 0.45; transform: scaleX(1); }
-      50% { opacity: 0.85; transform: scaleX(1.12); }
-    }
-    .lighthouse-beam {
-      animation: beamSweep 3.6s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    /* 導覽按鈕樣式 */
-    .nav-tab-btn {
-      background: #0f3a53;
-      color: #e2e8f0;
-      border: 2px solid #1e4e68;
-      transition: all 0.2s ease;
-    }
-    .nav-tab-btn:hover {
-      background: #164e63;
-      transform: translateY(-2px);
-    }
-    .nav-tab-btn.active-tab {
-      background: #facc15;
-      color: #0f172a;
-      border-color: #fef08a;
-      font-weight: 900;
-      box-shadow: 0 6px 16px rgba(250, 204, 21, 0.45);
-    }
-
-    /* 蠟燭火焰搖曳動畫 */
-    @keyframes flicker {
-      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
-      50% { transform: scale(1.12, 0.92) rotate(3deg); opacity: 0.9; }
-    }
-    .candle-flame {
-      animation: flicker 0.35s infinite alternate;
-      transform-origin: center bottom;
-    }
-
-    /* 吹蠟燭飄浮祝福語彈幕 */
+    @keyframes beamSweep { 0%, 100% { opacity: 0.45; transform: scaleX(1); } 50% { opacity: 0.85; transform: scaleX(1.12); } }
+    .lighthouse-beam { animation: beamSweep 3.6s ease-in-out infinite; transform-origin: center; }
+    .nav-tab-btn { background: #0f3a53; color: #e2e8f0; border: 2px solid #1e4e68; transition: all 0.2s ease; }
+    .nav-tab-btn:hover { background: #164e63; transform: translateY(-2px); }
+    .nav-tab-btn.active-tab { background: #facc15; color: #0f172a; border-color: #fef08a; font-weight: 900; box-shadow: 0 6px 16px rgba(250,204,21,0.45); }
+    @keyframes flicker { 0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; } 50% { transform: scale(1.12, 0.92) rotate(3deg); opacity: 0.9; } }
+    .candle-flame { animation: flicker 0.35s infinite alternate; transform-origin: center bottom; }
     @keyframes floatBlessingUp {
       0% { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
       15% { opacity: 1; transform: translate(-50%, -15px) scale(1.05); }
       85% { opacity: 1; transform: translate(-50%, -95px) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -130px) scale(0.95); }
     }
-    .floating-blessing {
-      position: absolute;
-      pointer-events: none;
-      white-space: nowrap;
-      z-index: 40;
-      animation: floatBlessingUp 2.8s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-    }
-
-    /* 靈籤筒搖晃動畫 */
+    .floating-blessing { position: absolute; pointer-events: none; white-space: nowrap; z-index: 40; animation: floatBlessingUp 2.8s cubic-bezier(0.2,0.8,0.3,1) forwards; }
     @keyframes shakeCylinder {
       0%, 100% { transform: rotate(0deg) translateY(0); }
       20% { transform: rotate(-9deg) translateY(-8px); }
@@ -191,11 +90,7 @@
       60% { transform: rotate(-7deg) translateY(-10px); }
       80% { transform: rotate(7deg) translateY(-3px); }
     }
-    .shaking-cylinder {
-      animation: shakeCylinder 0.45s ease-in-out 3;
-    }
-
-    /* 博杯 3D 拋擲翻滾動畫 */
+    .shaking-cylinder { animation: shakeCylinder 0.45s ease-in-out 3; }
     @keyframes tossBlockLeft {
       0% { transform: translateY(0) rotateX(0deg) rotateZ(0deg) scale(1); }
       45% { transform: translateY(-95px) rotateX(540deg) rotateZ(-35deg) scale(1.18); }
@@ -208,10 +103,8 @@
       80% { transform: translateY(6px) rotateX(-720deg) rotateZ(8deg) scale(0.96); }
       100% { transform: translateY(0) rotateX(-720deg) rotateZ(0deg) scale(1); }
     }
-    .tossing-left { animation: tossBlockLeft 0.85s cubic-bezier(0.25, 0.8, 0.35, 1); }
-    .tossing-right { animation: tossBlockRight 0.85s cubic-bezier(0.25, 0.8, 0.35, 1); }
-
-    /* 天燈由底部無限循環升空動畫 */
+    .tossing-left { animation: tossBlockLeft 0.85s cubic-bezier(0.25,0.8,0.35,1); }
+    .tossing-right { animation: tossBlockRight 0.85s cubic-bezier(0.25,0.8,0.35,1); }
     @keyframes riseForever {
       0% { bottom: -150px; opacity: 0; transform: translateX(-50%) rotate(-2deg); }
       10% { opacity: 1; }
@@ -219,22 +112,8 @@
       90% { opacity: 1; }
       100% { bottom: 105%; opacity: 0; transform: translateX(-52%) rotate(-1deg); }
     }
-    .sky-lantern-item {
-      position: absolute;
-      animation-name: riseForever;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-
-    /* 篆刻印章視覺 */
-    .seal-stamp {
-      border: 2px solid #fef08a;
-      background: linear-gradient(135deg, #991b1b, #dc2626);
-      color: #fef08a;
-      letter-spacing: 0.08em;
-    }
-
-    /* 響應式手機調整 */
+    .sky-lantern-item { position: absolute; animation-name: riseForever; animation-timing-function: linear; animation-iteration-count: infinite; }
+    .seal-stamp { border: 2px solid #fef08a; background: linear-gradient(135deg, #991b1b, #dc2626); color: #fef08a; letter-spacing: 0.08em; }
     @media (max-width: 768px) {
       .hero-title-text { font-size: 1.85rem !important; }
       .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -243,8 +122,11 @@
 </head>
 <body class="py-3">
 
+  <!-- 全站頂部綠色浮動提示 Toast（取代會被 LINE 擋掉的 alert 彈窗） -->
+  <div id="globalToast" style="display: none;" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-700 text-white border-2 border-amber-300 px-5 py-3 rounded-2xl shadow-2xl font-black text-sm md:text-base max-w-md w-[92%] text-center"></div>
+
   <div id="appShell">
-    <!-- ================= 頂部深海藍狀態列 ================= -->
+    <!-- 頂部狀態列 -->
     <header class="bg-[#082f49] border-2 border-[#0f172a] rounded-2xl px-4 py-2 mb-2.5 flex flex-wrap items-center justify-between gap-2 text-white shadow-lg">
       <div class="flex items-center gap-2.5 text-sm md:text-base font-bold">
         <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
@@ -253,20 +135,14 @@
       </div>
       <div class="flex items-center gap-2">
         <span class="bg-orange-600 border border-amber-300 text-white text-xs md:text-sm font-black px-3 py-1 rounded-full">12/08 壽星大典</span>
-        <button onclick="toggleViewportMode()" id="viewportBtn" class="bg-sky-900 hover:bg-sky-800 border border-sky-400/50 text-xs md:text-sm font-bold px-3 py-1 rounded-full transition">
-          💻 筆電寬版
-        </button>
-        <button onclick="toggleSound()" id="soundBtn" class="bg-sky-900 hover:bg-sky-800 border border-sky-400/50 text-xs md:text-sm font-bold px-3 py-1 rounded-full transition">
-          🔊 音效開
-        </button>
+        <button type="button" onclick="toggleViewportMode()" id="viewportBtn" class="bg-sky-900 hover:bg-sky-800 border border-sky-400/50 text-xs md:text-sm font-bold px-3 py-1 rounded-full transition">💻 筆電寬版</button>
+        <button type="button" onclick="toggleSound()" id="soundBtn" class="bg-sky-900 hover:bg-sky-800 border border-sky-400/50 text-xs md:text-sm font-bold px-3 py-1 rounded-full transition">🔊 音效開</button>
       </div>
     </header>
 
-    <!-- ================= 首頁經典暖橘橫幅（還原截圖設計＋GEG天后宮＋高燈塔＋純白海浪） ================= -->
+    <!-- 首頁暖橘橫幅 -->
     <section class="hero-sunburst relative rounded-3xl border-[4px] border-[#0f172a] shadow-2xl overflow-hidden mb-3">
       <div class="relative z-10 px-5 pt-4 pb-12 md:px-10 md:pt-5 md:pb-14 flex flex-col md:flex-row items-center justify-between gap-4">
-
-        <!-- 左：白框 Q 版中如老師 + 本機選圖預覽鈕 -->
         <div class="flex flex-col items-center shrink-0">
           <div class="w-36 h-36 md:w-40 md:h-40 bg-white rounded-3xl border-[4px] border-[#0f172a] shadow-xl overflow-hidden flex items-center justify-center p-1">
             <img id="heroRuthImg" src="中如Q.jpg" onerror="handleHeroImgError(this)" alt="葉中如老師Q版" class="w-full h-full object-contain rounded-2xl" />
@@ -277,42 +153,28 @@
           </label>
         </div>
 
-        <!-- 中：GEG天后宮主標題與經典不爆炸對話框 -->
         <div class="flex-1 text-center md:text-left flex flex-col items-center md:items-start">
           <div class="inline-flex items-center gap-2 bg-[#082f49] text-amber-300 border-2 border-[#0f172a] px-3.5 py-1 rounded-full text-xs md:text-sm font-black mb-1.5 shadow">
             <img src="GEG.png" onerror="handleGegLogoError(this)" alt="GEG" class="w-5 h-5 rounded bg-white p-0.5 object-contain" />
             <span>✨ GOOGLE 界媽祖娘娘 12/08 生日大典 ✨</span>
             <span class="seal-stamp text-[11px] px-2 py-0.5 rounded font-serif">敕封・數位護法</span>
           </div>
-
-          <h1 class="hero-title-text serif-title text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_4px_0_#0f172a] mb-2">
-            2026 GEG天后宮
-          </h1>
-
+          <h1 class="hero-title-text serif-title text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_4px_0_#0f172a] mb-2">2026 GEG天后宮</h1>
           <div class="bg-[#082f49] text-white border-2 border-[#0f172a] px-4 py-1.5 rounded-xl font-black text-base md:text-xl shadow mb-2.5">
             祝 <span class="text-amber-300">葉中如 Ruth 老師</span> 12/08 生日快樂！
           </div>
-
-          <!-- 漫畫對話框 -->
-          <div class="bg-white text-[#0f172a] border-[3px] border-[#0f172a] px-4 py-2 rounded-2xl font-black text-sm md:text-base shadow-[0_4px_0_#0f172a] flex flex-wrap items-center gap-2">
-            <span>💬 「在此匯聚全臺老師的祝福！<span class="text-orange-600">電腦不會爆炸！</span>」</span>
+          <div class="bg-white text-[#0f172a] border-[3px] border-[#0f172a] px-4 py-2 rounded-2xl font-black text-sm md:text-base shadow-[0_4px_0_#0f172a]">
+            💬 「在此匯聚全臺老師的祝福！<span class="text-orange-600">電腦不會爆炸！</span>」
           </div>
         </div>
 
-        <!-- 右：加高版 215px 紅白守護燈塔 -->
         <div class="hidden sm:flex items-end justify-center shrink-0 pr-2">
           <svg width="175" height="215" viewBox="0 0 180 220" class="drop-shadow-xl">
             <polygon class="lighthouse-beam" points="90,34 5,8 5,62" fill="url(#beamGradL)" />
             <polygon class="lighthouse-beam" points="90,34 175,8 175,62" fill="url(#beamGradR)" />
             <defs>
-              <linearGradient id="beamGradL" x1="1" y1="0.5" x2="0" y2="0.5">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="beamGradR" x1="0" y1="0.5" x2="1" y2="0.5">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
-              </linearGradient>
+              <linearGradient id="beamGradL" x1="1" y1="0.5" x2="0" y2="0.5"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/><stop offset="100%" stop-color="#fef08a" stop-opacity="0"/></linearGradient>
+              <linearGradient id="beamGradR" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/><stop offset="100%" stop-color="#fef08a" stop-opacity="0"/></linearGradient>
             </defs>
             <path d="M68 24 L90 6 L112 24 Z" fill="#dc2626" stroke="#0f172a" stroke-width="3.5"/>
             <rect x="73" y="24" width="34" height="20" fill="#fef08a" stroke="#0f172a" stroke-width="3.5"/>
@@ -327,8 +189,6 @@
           </svg>
         </div>
       </div>
-
-      <!-- 底部鮮明純白海波浪與深海藍底 -->
       <div class="absolute bottom-0 left-0 right-0 pointer-events-none">
         <svg viewBox="0 0 1440 74" preserveAspectRatio="none" class="w-full h-12 md:h-14 block">
           <path d="M0,26 Q180,2 360,26 T720,26 T1080,26 T1440,26 L1440,74 L0,74 Z" fill="#ffffff"/>
@@ -337,45 +197,21 @@
       </div>
     </section>
 
-    <!-- ================= 7 大殿堂單排導覽列 ================= -->
+    <!-- 7 大殿堂導覽列（全部保留、清楚標示！） -->
     <nav class="bg-[#082f49] border-[3px] border-[#0f172a] rounded-2xl p-2.5 mb-3 shadow-xl">
+      <div class="text-center text-amber-300 text-xs font-black mb-2">👇 點擊下方 7 大殿堂按鈕，可自由切換「點光明燈、拍Q版合照、看微電影、翻繪本、吹蠟燭、搖靈籤博杯、放天燈與看神蹟」👇</div>
       <div class="nav-grid grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-        <button id="tabBtn-1" onclick="switchTab(1)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="text-xl">🏮</span>
-          <span>1. 進殿祈福</span>
-        </button>
-        <button id="tabBtn-2" onclick="switchTab(2)" class="nav-tab-btn active-tab rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="text-xl">💌</span>
-          <span>2. 祈願打卡牆</span>
-        </button>
-        <button id="tabBtn-3" onclick="switchTab(3)" class="nav-tab-btn relative rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="absolute -top-2 -right-1 bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded-full shadow">🌟亮點</span>
-          <span class="text-xl">🎬</span>
-          <span>3. 奇幻之旅</span>
-        </button>
-        <button id="tabBtn-4" onclick="switchTab(4)" class="nav-tab-btn relative rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="absolute -top-2 -right-1 bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded-full shadow">🌟亮點</span>
-          <span class="text-xl">📖</span>
-          <span>4. 慶生繪本閣</span>
-        </button>
-        <button id="tabBtn-5" onclick="switchTab(5)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="text-xl">🎂</span>
-          <span>5. 吹蠟燭慶生</span>
-        </button>
-        <button id="tabBtn-6" onclick="switchTab(6)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="text-xl">🎋</span>
-          <span>6. 靈籤與博杯</span>
-        </button>
-        <button id="tabBtn-7" onclick="switchTab(7)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5">
-          <span class="text-xl">🏮</span>
-          <span>7. 天燈與神蹟堂</span>
-        </button>
+        <button type="button" id="tabBtn-1" onclick="switchTab(1)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="text-xl">🏮</span><span>1. 進殿祈福</span></button>
+        <button type="button" id="tabBtn-2" onclick="switchTab(2)" class="nav-tab-btn active-tab rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="text-xl">💌</span><span>2. 祈願打卡牆</span></button>
+        <button type="button" id="tabBtn-3" onclick="switchTab(3)" class="nav-tab-btn relative rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="absolute -top-2 -right-1 bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded-full shadow">🌟亮點</span><span class="text-xl">🎬</span><span>3. 奇幻之旅</span></button>
+        <button type="button" id="tabBtn-4" onclick="switchTab(4)" class="nav-tab-btn relative rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="absolute -top-2 -right-1 bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded-full shadow">🌟亮點</span><span class="text-xl">📖</span><span>4. 慶生繪本閣</span></button>
+        <button type="button" id="tabBtn-5" onclick="switchTab(5)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="text-xl">🎂</span><span>5. 吹蠟燭慶生</span></button>
+        <button type="button" id="tabBtn-6" onclick="switchTab(6)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="text-xl">🎋</span><span>6. 靈籤與博杯</span></button>
+        <button type="button" id="tabBtn-7" onclick="switchTab(7)" class="nav-tab-btn rounded-xl py-2.5 px-2 text-sm md:text-base flex flex-col items-center justify-center gap-0.5"><span class="text-xl">🏮</span><span>7. 天燈與神蹟堂</span></button>
       </div>
     </nav>
 
-    <!-- =====================================================================
-         第 1 殿：進殿祈福（點亮三盞數位光明蓮花燈）
-    ====================================================================== -->
+    <!-- ================= 第 1 殿：進殿祈福 ================= -->
     <main id="tabPanel-1" style="display: none;" class="bg-[#fffbeb] border-[3px] border-[#0f172a] rounded-3xl p-6 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-200 pb-4 mb-6">
         <div class="flex items-center gap-3">
@@ -385,11 +221,8 @@
             <p class="text-slate-600 text-base">點亮三盞 GEG 智慧光明蓮花燈，為中如老師獻上 12/08 聖誕祝福，也祈求新學期教學順遂零當機！</p>
           </div>
         </div>
-        <button onclick="switchTab(2)" class="bg-orange-600 hover:bg-orange-700 text-white font-black px-5 py-2.5 rounded-xl shadow">
-          前往第 2 殿寫心願拍合照 ➔
-        </button>
+        <button type="button" onclick="switchTab(2)" class="bg-orange-600 hover:bg-orange-700 text-white font-black px-5 py-2.5 rounded-xl shadow">前往第 2 殿寫心願拍合照 ➔</button>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div onclick="lightBlessingLamp(1)" id="lampCard-1" class="cursor-pointer bg-white border-2 border-amber-300 rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
           <div id="lampIcon-1" class="text-6xl mb-3 filter grayscale opacity-60 transition duration-500">🪷</div>
@@ -397,1470 +230,3 @@
           <p class="text-slate-600 text-base mb-3">祝中如老師永遠充滿元氣、跑馬拉松破 PB、笑口常開！</p>
           <span id="lampStatus-1" class="inline-block bg-amber-100 text-amber-900 font-bold text-sm px-4 py-1 rounded-full">點擊點亮光明燈</span>
         </div>
-        <div onclick="lightBlessingLamp(2)" id="lampCard-2" class="cursor-pointer bg-white border-2 border-amber-300 rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
-          <div id="lampIcon-2" class="text-6xl mb-3 filter grayscale opacity-60 transition duration-500">💡</div>
-          <h3 class="serif-title text-xl font-black text-slate-800 mb-1">第二盞｜設備乖乖不爆炸燈</h3>
-          <p class="text-slate-600 text-base mb-3">祈求全臺老師電腦順暢、Wi-Fi 滿格、AI 備課一鍵搞定！</p>
-          <span id="lampStatus-2" class="inline-block bg-amber-100 text-amber-900 font-bold text-sm px-4 py-1 rounded-full">點擊點亮光明燈</span>
-        </div>
-        <div onclick="lightBlessingLamp(3)" id="lampCard-3" class="cursor-pointer bg-white border-2 border-amber-300 rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
-          <div id="lampIcon-3" class="text-6xl mb-3 filter grayscale opacity-60 transition duration-500">🌟</div>
-          <h3 class="serif-title text-xl font-black text-slate-800 mb-1">第三盞｜GEG 社群共好燈</h3>
-          <p class="text-slate-600 text-base mb-3">感謝數位媽祖溫暖引路，願教育路上彼此照亮、靈感滿滿！</p>
-          <span id="lampStatus-3" class="inline-block bg-amber-100 text-amber-900 font-bold text-sm px-4 py-1 rounded-full">點擊點亮光明燈</span>
-        </div>
-      </div>
-
-      <div class="text-center">
-        <button onclick="lightAllLamps()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black text-lg px-8 py-3.5 rounded-2xl shadow-lg transition transform hover:scale-105">
-          ✨ 一鍵點亮三盞祈福光明燈 ✨
-        </button>
-        <p id="allLampsMsg" style="display: none;" class="mt-4 text-lg font-black text-orange-700">
-          🎉 三燈齊明、瑞氣千條！快到【2. 祈願打卡牆】下載老師照片生皮克斯合照，或去欣賞【3. 奇幻之旅】與【4. 慶生繪本閣】吧！
-        </p>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         第 2 殿：祈願打卡牆（專業照下載＋爆笑課程＋皮克斯咒語＋GAS連動＋可自由上傳回憶打卡牆！）
-    ====================================================================== -->
-    <main id="tabPanel-2" style="display: block;" class="bg-[#fffbeb] border-[3px] border-[#0f172a] rounded-3xl p-5 md:p-6 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-200 pb-3 mb-5">
-        <div class="flex items-center gap-3">
-          <img src="GEG.png" onerror="handleGegLogoError(this)" alt="GEG" class="w-9 h-9 rounded-lg bg-white p-1 border border-amber-400" />
-          <div>
-            <h2 class="serif-title text-2xl md:text-3xl font-black text-[#082f49]">💌 第二殿｜祈願回憶堂・皮克斯 Q 版合照募集</h2>
-            <p class="text-slate-700 text-base font-medium">寫下心願 ➔ 下載中如老師專業照＋複製皮克斯咒語去 Gemini 生圖 ➔ 傳回成品一起收錄進慶生繪本與 Flow 影片！</p>
-          </div>
-        </div>
-        <span id="gasSyncBadge" class="bg-emerald-100 text-emerald-800 border border-emerald-400 text-xs font-black px-3 py-1.5 rounded-full">
-          ☁️ Google 試算表雲端即時連線中
-        </span>
-      </div>
-
-      <!-- 上半部：左表單（7欄）＋ 右即時祝福榜（5欄） -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-
-        <!-- 左欄：祈願表單與皮克斯生圖器 -->
-        <form onsubmit="submitWishForm(event)" class="lg:col-span-7 bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-md space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block font-black text-slate-800 mb-1 text-base">👤 您的稱呼 / 署名 <span class="text-red-600">*</span></label>
-              <input id="wishNameInput" type="text" required placeholder="例如：Sophie" oninput="updateLivePixarPrompt()"
-                class="w-full border-2 border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-base font-medium outline-none" />
-            </div>
-            <div>
-              <label class="block font-black text-slate-800 mb-1 text-base">🎂 給中如老師的一句生日祝福 <span class="text-red-600">*</span></label>
-              <input id="wishMsgInput" type="text" required placeholder="祝中如老師永遠18歲！電腦永遠不爆炸！"
-                class="w-full border-2 border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-base font-medium outline-none" />
-            </div>
-          </div>
-
-          <!-- 題目：Hangout 或 敲碗課程 -->
-          <div>
-            <label class="block font-black text-slate-800 mb-1.5 text-base">
-              🥂 最想跟中如老師一起去哪裡 hangout？或者最想請老師開什麼課程？ <span class="text-red-600">*</span>
-            </label>
-            <input id="wishHangoutInput" type="text" required
-              placeholder="例如：去台北看站立喜劇，或開《財富自由才能優雅放生學生》理財課！"
-              oninput="updateLivePixarPrompt()"
-              class="w-full border-2 border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-base font-medium outline-none mb-2" />
-
-            <!-- 快速點選爆笑課程與出遊標籤 -->
-            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <span class="text-slate-500 self-center mr-1">⚡ 點選快速帶入：</span>
-              <button type="button" onclick="quickPickHangout('去台北看站立喜劇大笑一場')" class="bg-orange-100 hover:bg-orange-200 text-orange-900 px-2.5 py-1 rounded-lg transition">🎤 去台北看站立喜劇</button>
-              <button type="button" onclick="quickPickHangout('陽光咖啡廳喝手沖聊 AI 與人生')" class="bg-orange-100 hover:bg-orange-200 text-orange-900 px-2.5 py-1 rounded-lg transition">☕ 咖啡廳聊 AI</button>
-              <button type="button" onclick="quickPickHangout('開課：《財富自由才能優雅放生學生》投資理財班')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg transition">💰 《財富自由優雅放生學生》理財班</button>
-              <button type="button" onclick="quickPickHangout('開課：《比改考卷更好賺》睡後收入投資課')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg transition">📈 《比改考卷好賺》投資課</button>
-              <button type="button" onclick="quickPickHangout('開課：《氣到內傷不如跑馬拉松》全馬破PB特訓班')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg transition">🏃‍♀️ 《氣到內傷不如跑馬拉松》特訓班</button>
-              <button type="button" onclick="quickPickHangout('開課：《練好核心才不會被氣暈》健康運動養生課')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg transition">💪 《練好核心不氣暈》運動課</button>
-              <button type="button" onclick="quickPickHangout('開課：《電腦不爆炸》AI 光速下班實戰課')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 px-2.5 py-1 rounded-lg transition">💻 《電腦不爆炸》AI下班課</button>
-            </div>
-          </div>
-
-          <!-- Step 1：中如老師專業照下載（對應小寫 .jpg）＋ 皮克斯 3D 合照咒語產生器 -->
-          <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-300 rounded-2xl p-4">
-            <div class="flex flex-col sm:flex-row gap-4 items-center">
-              <!-- 中如老師專業照卡片 -->
-              <div class="w-36 shrink-0 bg-white border-2 border-sky-200 rounded-xl p-2 text-center shadow-sm">
-                <img id="proRuthPhoto" src="葉中如老師專業照.jpg" onerror="handleProPhotoError(this)" alt="葉中如老師專業照"
-                  class="w-full h-32 object-cover object-top rounded-lg mb-2 bg-slate-100" />
-                <a href="葉中如老師專業照.jpg" download="葉中如老師專業照.jpg"
-                  class="block w-full bg-sky-700 hover:bg-sky-800 text-white font-black text-xs py-1.5 px-2 rounded-lg shadow transition">
-                  📥 下載中如老師照
-                </a>
-              </div>
-
-              <!-- 動態皮克斯咒語區 -->
-              <div class="flex-1 w-full">
-                <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
-                  <span class="font-black text-sky-950 text-sm md:text-base">🪄 Step 1：下載左圖＋複製專屬皮克斯 3D 合照咒語</span>
-                  <span class="text-xs font-bold text-sky-700 bg-white px-2 py-0.5 rounded-full border border-sky-200">自動隨心願變換場景</span>
-                </div>
-                <textarea id="pixarPromptBox" rows="3" readonly
-                  class="w-full bg-white border border-sky-300 rounded-xl p-2.5 text-xs md:text-sm text-slate-700 font-medium leading-relaxed outline-none"></textarea>
-                <div class="flex flex-wrap gap-2 mt-2">
-                  <button type="button" onclick="copyPixarPrompt()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs md:text-sm px-3.5 py-2 rounded-xl shadow transition">
-                    📋 一鍵複製皮克斯咒語
-                  </button>
-                  <a href="https://gemini.google.com/" target="_blank" rel="noopener"
-                    class="bg-white hover:bg-sky-100 text-sky-900 border-2 border-sky-400 font-black text-xs md:text-sm px-3.5 py-2 rounded-xl shadow-sm transition">
-                    🚀 開啟 Gemini 貼上雙人照生圖 ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 2：上傳生好的 Q 版合照回傳後台 -->
-          <div class="bg-amber-50/80 border-2 border-dashed border-amber-400 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div>
-              <p class="font-black text-amber-950 text-sm md:text-base">🖼️ Step 2：把生好的「皮克斯 Q 版合照」傳回來！（同步登上打卡牆！）</p>
-              <p class="text-xs text-slate-600">我們會收錄進 Google 雲端，努力製作成慶生繪本與 Flow 奇幻影片送給中如老師！</p>
-            </div>
-            <label class="cursor-pointer bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm px-4 py-2 rounded-xl shadow shrink-0 transition">
-              📤 選擇合照圖片
-              <input id="wishPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewWishPhoto(event)" />
-            </label>
-          </div>
-
-          <!-- 上傳預覽 -->
-          <div id="wishPhotoPreviewWrap" style="display: none;" class="flex items-center gap-3 bg-emerald-50 border border-emerald-300 rounded-xl p-2.5">
-            <img id="wishPhotoPreviewImg" src="" alt="預覽" class="w-16 h-16 rounded-lg object-cover border border-emerald-400" />
-            <div class="flex-1 text-sm font-bold text-emerald-900">已準備好您的 Q 版合照！按下下方按鈕即可送出至雲端與下方打卡牆 ✨</div>
-            <button type="button" onclick="clearWishPhoto()" class="text-xs text-red-600 font-bold px-2 py-1">移除</button>
-          </div>
-
-          <button id="submitWishBtn" type="submit"
-            class="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-black text-lg py-3.5 rounded-2xl shadow-lg transition">
-            💌 送出祝福與合照（同步寫入雲端、登上打卡牆＆施放祈福天燈）
-          </button>
-        </form>
-
-        <!-- 右欄：即時祈願祝福榜 -->
-        <div class="lg:col-span-5 bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-md flex flex-col max-h-[680px]">
-          <div class="flex items-center justify-between border-b border-amber-200 pb-2.5 mb-3">
-            <h3 class="serif-title text-xl font-black text-[#082f49]">🌟 最新祈願＆Q版合照榜</h3>
-            <button onclick="fetchGasWishes()" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-lg">
-              🔄 重新整理雲端
-            </button>
-          </div>
-          <div id="wishFeedList" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
-        </div>
-      </div>
-
-      <!-- 下半部：回憶打卡照片牆（支援大家自由上傳回憶照／Q版合照直接上牆！） -->
-      <div class="border-t-2 border-amber-200 pt-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="serif-title text-xl md:text-2xl font-black text-[#082f49]">📸 GEG 溫暖足跡・回憶打卡照片牆（點擊照片可放大欣賞）</h3>
-            <p class="text-sm font-medium text-slate-600">歡迎直接上傳您與中如老師的研習合照、生活回憶照或皮克斯 Q 版照，一起貼滿慶生牆！</p>
-          </div>
-          <button type="button" onclick="toggleMemoryUploadBox()" id="toggleMemUpBtn"
-            class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black text-sm md:text-base px-5 py-2.5 rounded-2xl shadow-lg transition transform hover:scale-105">
-            📸 ＋ 我也要上傳回憶／合照上牆
-          </button>
-        </div>
-
-        <!-- 打卡牆專屬快速上傳面板（嚴格採用 style.display 穩定切換） -->
-        <form id="memoryUploadBox" onsubmit="submitMemoryWallPhoto(event)" style="display: none;"
-          class="bg-white border-2 border-orange-400 rounded-2xl p-5 mb-6 shadow-xl space-y-4">
-          <div class="flex items-center justify-between border-b border-amber-200 pb-2">
-            <span class="font-black text-[#082f49] text-lg">📤 上傳照片至「回憶打卡牆」（同步保存至 Google 雲端後台）</span>
-            <button type="button" onclick="toggleMemoryUploadBox()" class="text-sm font-bold text-slate-500 hover:text-slate-800">收合 ✕</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-            <div>
-              <label class="block font-black text-slate-800 text-sm mb-1">👤 您的署名 <span class="text-red-600">*</span></label>
-              <input id="memWallNameInput" type="text" required placeholder="例如：Sophie"
-                class="w-full border-2 border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2 text-base font-medium outline-none" />
-            </div>
-            <div>
-              <label class="block font-black text-slate-800 text-sm mb-1">💬 照片回憶標題 / 一句話圖說 <span class="text-red-600">*</span></label>
-              <input id="memWallCaptionInput" type="text" required placeholder="例如：跟中如老師在研習超開心大合照！"
-                class="w-full border-2 border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2 text-base font-medium outline-none" />
-            </div>
-            <div>
-              <label class="cursor-pointer block text-center bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-black py-2 px-4 rounded-xl transition">
-                🖼️ 點此選擇要上牆的照片
-                <input id="memWallFileInput" type="file" accept="image/*" class="hidden" onchange="previewMemWallFile(event)" />
-              </label>
-            </div>
-          </div>
-
-          <div id="memWallPreviewWrap" style="display: none;" class="flex items-center gap-3 bg-emerald-50 border border-emerald-300 rounded-xl p-3">
-            <img id="memWallPreviewImg" src="" alt="打卡牆預覽" class="w-20 h-20 object-cover rounded-xl border border-emerald-400" />
-            <div class="flex-1 text-sm font-bold text-emerald-900">照片已就緒！按下右方按鈕就會立刻貼上打卡牆最前排囉 🎉</div>
-            <button id="memWallSubmitBtn" type="submit"
-              class="bg-orange-600 hover:bg-orange-700 text-white font-black px-6 py-2.5 rounded-xl shadow transition">
-              🚀 立即貼上打卡牆
-            </button>
-          </div>
-        </form>
-
-        <!-- 打卡照片牆網格（最新上傳的照片自動排最前面＋7張經典回憶照） -->
-        <div id="memoryWallGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         第 3 殿：奇幻之旅 🌟（慶生微電影大銀幕禮堂）
-    ====================================================================== -->
-    <main id="tabPanel-3" style="display: none;" class="bg-[#0f172a] text-white border-[3px] border-amber-400 rounded-3xl p-6 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4 mb-5">
-        <div class="flex items-center gap-3">
-          <img src="GEG.png" onerror="handleGegLogoError(this)" alt="GEG" class="w-9 h-9 rounded-lg bg-white p-1" />
-          <div>
-            <h2 class="serif-title text-2xl md:text-3xl font-black text-amber-300">🎬 第三殿｜12/08 慶生微電影《中如老師的奇幻之旅》</h2>
-            <p class="text-slate-300 text-base">集合全臺老師皮克斯 Q 版合照與夢想清單打造的 Google Flow AI 奇幻視覺饗宴！</p>
-          </div>
-        </div>
-        <button onclick="switchTab(4)" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-4 py-2 rounded-xl shadow">
-          下一站：📖 4. 慶生繪本閣 ➔
-        </button>
-      </div>
-
-      <div id="flowMovieStage" class="relative bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-6 md:p-10 text-center shadow-inner mb-6 overflow-hidden"></div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-slate-800/90 border border-amber-400/40 rounded-2xl p-4">
-          <div class="text-amber-300 font-black text-sm mb-1">Chapter 01</div>
-          <h4 class="font-black text-lg mb-1">🏮 GEG 天后宮啟航</h4>
-          <p class="text-slate-300 text-sm">中如老師點亮海岸燈塔，溫柔守護全臺教室每一台快要當機的電腦。</p>
-        </div>
-        <div class="bg-slate-800/90 border border-amber-400/40 rounded-2xl p-4">
-          <div class="text-amber-300 font-black text-sm mb-1">Chapter 02</div>
-          <h4 class="font-black text-lg mb-1">🎤 台北站立喜劇之夜</h4>
-          <p class="text-slate-300 text-sm">實現 Martina 老師與夥伴們的心願，跟中如老師在台北喜劇俱樂部捧腹大笑！</p>
-        </div>
-        <div class="bg-slate-800/90 border border-amber-400/40 rounded-2xl p-4">
-          <div class="text-amber-300 font-black text-sm mb-1">Chapter 03</div>
-          <h4 class="font-black text-lg mb-1">🏃‍♀️ 全馬破 PB 財富自由號</h4>
-          <p class="text-slate-300 text-sm">一邊陽光跑馬拉松破紀錄、一邊開授《優雅放生學生》理財與 AI 神課！</p>
-        </div>
-        <div class="bg-slate-800/90 border border-amber-400/40 rounded-2xl p-4">
-          <div class="text-amber-300 font-black text-sm mb-1">Chapter 04</div>
-          <h4 class="font-black text-lg mb-1">🎂 星空天燈 12/08 慶生</h4>
-          <p class="text-slate-300 text-sm">匯聚 Sophie 與全臺老師的皮克斯 Q 版祝福，萬盞天燈齊飛慶賀生日快樂！</p>
-        </div>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         第 4 殿：慶生繪本閣 🌟（3D 立體精裝互動繪本翻頁舞台）
-    ====================================================================== -->
-    <main id="tabPanel-4" style="display: none;" class="bg-[#fffbeb] border-[3px] border-[#0f172a] rounded-3xl p-6 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-200 pb-4 mb-5">
-        <div class="flex items-center gap-3">
-          <img src="GEG.png" onerror="handleGegLogoError(this)" alt="GEG" class="w-9 h-9 rounded-lg bg-white p-1 border border-amber-400" />
-          <div>
-            <h2 class="serif-title text-2xl md:text-3xl font-black text-[#082f49]">📖 第四殿｜慶生繪本閣《數位海岸的守護光》</h2>
-            <p class="text-slate-600 text-base">獻給葉中如 Ruth 老師的 3D 精裝互動紀念繪本，點擊左右按鈕翻頁細細品讀 ✨</p>
-          </div>
-        </div>
-        <div id="externalStorybookLinkWrap"></div>
-      </div>
-
-      <div class="max-w-5xl mx-auto bg-amber-900 p-3 md:p-5 rounded-3xl shadow-2xl border-4 border-amber-950">
-        <div class="bg-[#fffdf7] rounded-2xl border-2 border-amber-300 overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[360px] shadow-inner">
-          <div id="bookIllustrationPane" class="bg-gradient-to-br from-amber-100 via-orange-50 to-sky-100 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r-2 border-amber-200 relative"></div>
-          <div class="p-6 md:p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-black text-amber-700 mb-3">
-                <span>2026 GEG天后宮・典藏繪本</span>
-                <span id="bookPageIndicator">第 1 / 6 頁</span>
-              </div>
-              <h3 id="bookPageTitle" class="serif-title text-2xl font-black text-[#082f49] mb-4"></h3>
-              <p id="bookPageText" class="text-slate-700 text-lg leading-relaxed font-medium"></p>
-            </div>
-            <div class="flex items-center justify-between pt-6 mt-6 border-t border-amber-200">
-              <button onclick="turnBookPage(-1)" id="prevBookBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-black px-5 py-2.5 rounded-xl transition">
-                ⬅ 上一頁
-              </button>
-              <div id="bookDots" class="flex gap-1.5"></div>
-              <button onclick="turnBookPage(1)" id="nextBookBtn" class="bg-orange-600 hover:bg-orange-700 text-white font-black px-5 py-2.5 rounded-xl shadow transition">
-                下一頁 ➔
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         第 5 殿：吹蠟燭慶生（三款可愛立體蛋糕＋18歲設定＋吹氣飄出祝福語彈幕）
-    ====================================================================== -->
-    <main id="tabPanel-5" style="display: none;" class="bg-[#14161f] text-white border-[3px] border-[#0f172a] rounded-3xl p-5 md:p-8 shadow-2xl relative overflow-hidden min-h-[560px]">
-      <canvas id="confettiCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-30"></canvas>
-
-      <!-- 畫面 A：選擇蛋糕款式與歲數面板 -->
-      <div id="cakeSetupView" style="display: block;" class="max-w-xl mx-auto bg-[#1b2030] border border-slate-700/80 rounded-3xl p-6 md:p-8 text-center shadow-2xl relative z-20">
-        <div class="text-5xl mb-2">🎂</div>
-        <h2 class="text-3xl font-black tracking-wide mb-1">生日快樂吹蠟燭</h2>
-        <p class="text-slate-400 text-sm md:text-base mb-6">選擇蛋糕款式並設定壽星歲數，準備許願吧！</p>
-
-        <p class="text-xs font-bold text-slate-400 mb-3">1. 選擇生日蛋糕款式</p>
-        <div class="grid grid-cols-3 gap-3 mb-6">
-          <button type="button" id="cakeStyleBtn-cream" onclick="selectCakeStyle('cream')"
-            class="cake-opt-btn bg-[#2b2820] border-2 border-amber-400 rounded-2xl p-3.5 text-center transition shadow-lg">
-            <div class="text-3xl mb-1">🎂</div>
-            <div class="font-black text-sm md:text-base text-white">經典奶油</div>
-            <div class="text-xs text-amber-300/90 mt-0.5">草莓夾心圓蛋糕</div>
-          </button>
-          <button type="button" id="cakeStyleBtn-lotus" onclick="selectCakeStyle('lotus')"
-            class="cake-opt-btn bg-[#222738] border-2 border-slate-700 rounded-2xl p-3.5 text-center transition">
-            <div class="text-3xl mb-1">🪷</div>
-            <div class="font-black text-sm md:text-base text-white">福氣蓮花</div>
-            <div class="text-xs text-slate-400 mt-0.5">層層綻放粉蓮</div>
-          </button>
-          <button type="button" id="cakeStyleBtn-peach" onclick="selectCakeStyle('peach')"
-            class="cake-opt-btn bg-[#222738] border-2 border-slate-700 rounded-2xl p-3.5 text-center transition">
-            <div class="text-3xl mb-1">🍑</div>
-            <div class="font-black text-sm md:text-base text-white">長壽壽桃</div>
-            <div class="text-xs text-slate-400 mt-0.5">喜氣祝壽大桃</div>
-          </button>
-        </div>
-
-        <p class="text-xs font-bold text-slate-400 mb-2.5">2. 今年是幾歲生日？</p>
-        <div class="flex items-center justify-center gap-4 mb-2">
-          <button type="button" onclick="adjustCakeAge(-1)" class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xl font-black">−</button>
-          <div class="bg-[#111522] border-2 border-slate-600 rounded-2xl px-7 py-2.5 flex items-baseline gap-2">
-            <span id="setupAgeDisplay" class="text-3xl font-black text-amber-400">18</span>
-            <span class="text-sm text-slate-300 font-bold">歲</span>
-          </div>
-          <button type="button" onclick="adjustCakeAge(1)" class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xl font-black">＋</button>
-        </div>
-        <p class="text-xs text-slate-400 mb-6">即將插上 <span id="setupCandleCountText" class="text-amber-400 font-black">18</span> 根生日蠟燭</p>
-
-        <button type="button" onclick="startCandleStage()"
-          class="w-full bg-[#3b82f6] hover:bg-[#2563eb] text-white font-black text-lg py-3.5 rounded-full shadow-lg transition">
-          🎙️ 開始吹蠟燭許願
-        </button>
-        <p class="text-xs text-slate-500 mt-3">支援麥克風對著螢幕大口吹氣，或直接連點吹氣按鈕吹熄蠟燭！</p>
-      </div>
-
-      <!-- 畫面 B：吹蠟燭互動舞台 -->
-      <div id="cakeBlowStage" style="display: none;" class="relative z-20 min-h-[490px] flex flex-col justify-between">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button onclick="resetCandles()" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-sm font-bold px-3.5 py-1.5 rounded-full">
-              ↺ 重來
-            </button>
-            <button onclick="backToCakeSetup()" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-sm font-bold px-3.5 py-1.5 rounded-full">
-              🎂 換蛋糕 / 歲數
-            </button>
-          </div>
-          <button onclick="blowCandlesBatch(3)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm px-4 py-1.5 rounded-full shadow">
-            💨 點此大口吹氣（免麥克風也可吹！）
-          </button>
-        </div>
-
-        <div class="hidden sm:flex flex-col items-center gap-2 absolute left-2 top-1/2 -translate-y-1/2">
-          <div class="w-3.5 h-44 bg-slate-800 border border-slate-700 rounded-full overflow-hidden flex flex-col justify-end p-0.5">
-            <div id="windForceBar" class="w-full bg-gradient-to-t from-sky-500 via-cyan-300 to-amber-300 rounded-full transition-all duration-100" style="height: 6%;"></div>
-          </div>
-          <span class="text-[10px] tracking-widest text-cyan-400 font-black" style="writing-mode: vertical-rl;">WIND FORCE</span>
-        </div>
-
-        <div class="text-center mt-2">
-          <h2 class="text-3xl md:text-5xl font-black tracking-wide mb-2">
-            祝你 <span id="stageAgeTitle" class="text-amber-400">18</span> 歲生日快樂！
-          </h2>
-          <p id="stageSubPrompt" class="text-slate-300 text-base md:text-lg font-bold mb-2">
-            請先許個願，再對著麥克風大口吹氣...
-          </p>
-          <div class="text-sm font-bold text-slate-300 mb-1.5">
-            已吹熄：<span id="blownCountText" class="text-amber-400">0</span> / <span id="totalCandleText">18</span>
-          </div>
-          <div class="w-56 h-2 bg-slate-800 rounded-full mx-auto overflow-hidden">
-            <div id="blownProgressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="relative flex flex-col items-center justify-center my-4">
-          <div id="blessingDanmakuBox" class="relative w-full h-8 pointer-events-none"></div>
-          <div id="cakeSvgContainer" class="relative w-full max-w-md mx-auto flex justify-center"></div>
-
-          <button id="reblowCelebrateBtn" onclick="resetCandles()" style="display: none;"
-            class="mt-4 bg-slate-800/90 hover:bg-slate-700 border border-slate-500 text-white font-black px-6 py-2.5 rounded-full shadow-lg transition">
-            ↻ 再吹一次慶祝
-          </button>
-        </div>
-
-        <div class="flex justify-end items-center gap-2">
-          <button onclick="toggleSensitivityPanel()" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-xs font-bold px-3.5 py-2 rounded-xl">
-            🎚️ 調整敏感度
-          </button>
-          <div id="sensitivityBox" style="display: none;" class="bg-slate-800 border border-slate-600 rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs">
-            <span>吹氣靈敏度</span>
-            <input id="micSensSlider" type="range" min="10" max="60" value="35" class="w-24 accent-amber-400" />
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         第 6 殿：靈籤與博杯（放大 3D 靈籤筒＋真實樟木紋與朱紅漆 3D 立體博杯＋15頁PDF寶典）
-    ====================================================================== -->
-    <main id="tabPanel-6" style="display: none;" class="bg-[#fffbeb] border-[3px] border-[#0f172a] rounded-3xl p-5 md:p-6 shadow-2xl">
-      <div class="flex items-center gap-3 border-b-2 border-amber-200 pb-3 mb-5">
-        <img src="GEG.png" onerror="handleGegLogoError(this)" alt="GEG" class="w-9 h-9 rounded-lg bg-white p-1 border border-amber-400" />
-        <div>
-          <h2 class="serif-title text-2xl md:text-3xl font-black text-[#082f49]">🎋 第六殿｜中如開示靈籤筒 ＆ 連續三聖筊求 15 頁金句寶典</h2>
-          <p class="text-slate-600 text-base">左殿搖出專屬數位護身籤詩卡；右殿誠心擲出連續三個聖筊，即可下載完整 56 首《中如開示金句寶典》精裝 PDF！</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 左半殿：放大立體 3D 朱紅金箍靈籤筒 -->
-        <div class="lg:col-span-6 bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-md flex flex-col items-center">
-          <h3 class="serif-title text-xl font-black text-red-900 mb-3">🎋 搖靈籤・求今日教學護身金句（共 56 首）</h3>
-
-          <div id="fortuneCylinderWrap" onclick="drawFortuneStick()" class="cursor-pointer select-none my-2 transition transform hover:scale-105">
-            <svg width="210" height="245" viewBox="0 0 210 245" class="drop-shadow-2xl">
-              <defs>
-                <linearGradient id="cylBodyGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#7f1d1d"/>
-                  <stop offset="28%" stop-color="#dc2626"/>
-                  <stop offset="55%" stop-color="#ef4444"/>
-                  <stop offset="85%" stop-color="#991b1b"/>
-                  <stop offset="100%" stop-color="#450a0a"/>
-                </linearGradient>
-                <linearGradient id="goldRingGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#b45309"/>
-                  <stop offset="45%" stop-color="#fde047"/>
-                  <stop offset="75%" stop-color="#f59e0b"/>
-                  <stop offset="100%" stop-color="#78350f"/>
-                </linearGradient>
-              </defs>
-              <ellipse cx="105" cy="232" rx="72" ry="11" fill="rgba(0,0,0,0.26)"/>
-              <ellipse cx="105" cy="74" rx="58" ry="18" fill="#2a0808" stroke="#f59e0b" stroke-width="3"/>
-              <g id="bambooSticksGroup">
-                <rect x="64" y="18" width="9" height="65" rx="3" transform="rotate(-14 68 70)" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="64" y="18" width="9" height="14" rx="2" transform="rotate(-14 68 70)" fill="#dc2626"/>
-                <rect x="76" y="10" width="9" height="70" rx="3" transform="rotate(-8 80 70)" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="76" y="10" width="9" height="14" rx="2" transform="rotate(-8 80 70)" fill="#dc2626"/>
-                <rect x="89" y="6" width="10" height="74" rx="3" transform="rotate(-3 94 70)" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="89" y="6" width="10" height="15" rx="2" transform="rotate(-3 94 70)" fill="#dc2626"/>
-                <rect x="102" y="4" width="10" height="76" rx="3" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="102" y="4" width="10" height="15" rx="2" fill="#dc2626"/>
-                <rect x="115" y="8" width="10" height="72" rx="3" transform="rotate(5 120 70)" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="115" y="8" width="10" height="14" rx="2" transform="rotate(5 120 70)" fill="#dc2626"/>
-                <rect x="128" y="14" width="9" height="68" rx="3" transform="rotate(11 132 70)" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="128" y="14" width="9" height="14" rx="2" transform="rotate(11 132 70)" fill="#dc2626"/>
-                <rect x="139" y="20" width="9" height="64" rx="3" transform="rotate(17 142 70)" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
-                <rect x="139" y="20" width="9" height="13" rx="2" transform="rotate(17 142 70)" fill="#dc2626"/>
-              </g>
-              <path d="M47,74 L47,214 A58,18 0 0,0 163,214 L163,74 A58,18 0 0,1 47,74 Z" fill="url(#cylBodyGrad)" stroke="#450a0a" stroke-width="2"/>
-              <path d="M46,92 A59,17 0 0,0 164,92 L164,104 A59,17 0 0,1 46,104 Z" fill="url(#goldRingGrad)"/>
-              <path d="M46,192 A59,17 0 0,0 164,192 L164,204 A59,17 0 0,1 46,204 Z" fill="url(#goldRingGrad)"/>
-              <rect x="68" y="88" width="12" height="122" rx="6" fill="rgba(255,255,255,0.18)"/>
-              <rect x="83" y="106" width="44" height="84" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
-              <text x="105" y="128" text-anchor="middle" font-size="15" font-weight="900" fill="#991b1b">中如</text>
-              <text x="105" y="150" text-anchor="middle" font-size="15" font-weight="900" fill="#991b1b">開示</text>
-              <text x="105" y="174" text-anchor="middle" font-size="15" font-weight="900" fill="#991b1b">靈籤</text>
-            </svg>
-          </div>
-
-          <button onclick="drawFortuneStick()" class="bg-gradient-to-r from-red-700 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-black text-base px-7 py-3 rounded-2xl shadow-lg mb-4 transition">
-            🎋 點擊搖動靈籤筒抽今日開示
-          </button>
-
-          <div id="fortuneCardResult" style="display: none;" class="w-full bg-[#fffdf5] border-[3px] border-red-800 rounded-2xl p-5 shadow-[0_14px_30px_rgba(153,27,27,0.22)] relative">
-            <div class="border-2 border-amber-500 rounded-xl p-4">
-              <div class="flex items-center justify-between border-b-2 border-red-200 pb-2 mb-3">
-                <span id="fortuneNumberTitle" class="serif-title text-xl font-black text-red-800"></span>
-                <span class="bg-red-800 text-amber-200 text-xs font-black px-3 py-1 rounded-full">上上大吉籤</span>
-              </div>
-              <p id="fortuneQuoteBody" class="serif-title text-xl md:text-2xl font-black text-slate-900 leading-relaxed mb-3"></p>
-              <p id="fortuneAdviceBody" class="text-sm text-amber-900 bg-amber-100/80 rounded-lg px-3 py-2 font-bold mb-3"></p>
-              <button onclick="downloadFortuneAmuletPng()" class="w-full bg-[#082f49] hover:bg-[#0c4a6e] text-amber-300 font-black text-sm py-2.5 rounded-xl shadow transition">
-                📥 下載此張「GEG天后宮數位護身籤詩卡（PNG）」
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右半殿：真實 3D 立體紅木博杯 -->
-        <div class="lg:col-span-6 bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-md flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="serif-title text-xl font-black text-[#082f49]">🌙 誠心博杯・連擲三聖筊求 15 頁寶典</h3>
-              <div class="flex items-center gap-1.5">
-                <span id="shengLight-1" class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-200 text-slate-500">第一筊</span>
-                <span id="shengLight-2" class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-200 text-slate-500">第二筊</span>
-                <span id="shengLight-3" class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-200 text-slate-500">第三筊</span>
-              </div>
-            </div>
-
-            <p class="text-slate-600 text-sm mb-4">
-              規則：一平（樟木年輪陽面）一凸（亮面朱紅陰面）為「聖筊」！連續擲出三次聖筊即可領取完整 56 首《中如開示金句寶典》PDF；若未過關，第 1 次需靜心休息 3 分鐘、第 2 次以上休息 10 分鐘喔！
-            </p>
-
-            <div class="bg-gradient-to-b from-amber-50 to-orange-100/70 border-2 border-amber-300 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[250px] mb-4">
-              <div class="flex items-center justify-center gap-6 md:gap-10 mb-3">
-                <div id="bobeiLeftWrap" class="transition-transform"></div>
-                <div id="bobeiRightWrap" class="transition-transform"></div>
-              </div>
-              <div id="bobeiResultBanner" class="serif-title text-xl font-black text-red-800 mt-1">
-                請雙手合十默念心願，點擊下方「誠心擲筊」！
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div id="bobeiCooldownBox" style="display: none;" class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-4 text-center mb-3">
-              <p class="font-black text-amber-950 text-base">🧘‍♀️ 中如老師溫馨開示：先喝口茶休息一下再試！</p>
-              <p class="text-sm text-amber-900 mt-1">靜心倒數：<span id="bobeiTimerText" class="font-black text-red-700 text-lg">03:00</span></p>
-            </div>
-
-            <button id="tossBobeiBtn" onclick="tossBobei()"
-              class="w-full bg-gradient-to-r from-red-700 via-red-600 to-orange-600 hover:from-red-800 hover:to-orange-700 text-white font-black text-lg py-3.5 rounded-2xl shadow-lg transition">
-              🌙 誠心擲筊！（挑戰連續三聖筊）
-            </button>
-
-            <div id="pdfUnlockPanel" style="display: none;" class="mt-4 bg-gradient-to-r from-amber-100 to-yellow-50 border-2 border-amber-500 rounded-2xl p-4 shadow-md">
-              <h4 class="serif-title text-lg font-black text-red-800 mb-2">🎉 恭喜連獲三聖筊！中如娘娘賜予 15 頁精裝金句寶典！</h4>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="pdfRecipientInput" type="text" placeholder="輸入典藏者大名（例如：Sophie）"
-                  class="flex-1 border-2 border-amber-400 rounded-xl px-3 py-2 text-base font-bold bg-white outline-none" />
-                <button id="downloadPdfBtn" onclick="generate15PageTreasurePdf()"
-                  class="bg-[#082f49] hover:bg-[#0c4a6e] text-amber-300 font-black px-5 py-2.5 rounded-xl shadow whitespace-nowrap transition">
-                  📜 下載 15 頁《開示金句寶典》PDF
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         第 7 殿：天燈與神蹟堂（無限循環升空＋最新祈福置中放大發光＋功德神蹟館手風琴）
-    ====================================================================== -->
-    <main id="tabPanel-7" style="display: none;" class="bg-[#fffbeb] border-[3px] border-[#0f172a] rounded-3xl p-5 md:p-6 shadow-2xl">
-      <div class="flex items-center gap-3 border-b-2 border-amber-200 pb-3 mb-5">
-        <img src="GEG.png" onerror="handleGegLogoError(this)" alt="GEG" class="w-9 h-9 rounded-lg bg-white p-1 border border-amber-400" />
-        <div>
-          <h2 class="serif-title text-2xl md:text-3xl font-black text-[#082f49]">🏮 第七殿｜永續星空祈福天燈堂 ＆ 功德神蹟館</h2>
-          <p class="text-slate-600 text-base">每盞天燈皆永久保留並由底部循環冉冉升空，最新施放的天燈將置於正中央最前排放大閃耀！</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 flex flex-col gap-4">
-          <div id="lanternSkyStage" class="relative h-[430px] rounded-3xl border-[3px] border-[#0f172a] bg-gradient-to-b from-[#020617] via-[#0f172a] to-[#1e1b4b] overflow-hidden shadow-2xl">
-            <div class="absolute inset-0 opacity-50 pointer-events-none" style="background-image: radial-gradient(#fef08a 1px, transparent 1px), radial-gradient(#ffffff 1px, transparent 1px); background-size: 48px 48px; background-position: 0 0, 24px 24px;"></div>
-            <div id="lanternSkyContainer" class="absolute inset-0"></div>
-          </div>
-
-          <div class="bg-white border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5 shadow">
-            <input id="lanternNameInput" type="text" placeholder="署名（例如：Sophie）"
-              class="sm:w-40 border-2 border-slate-300 rounded-xl px-3 py-2 text-base font-bold outline-none focus:border-orange-500" />
-            <input id="lanternWishInput" type="text" placeholder="寫下天燈心願（例如：祝中如老師生日快樂、健康跑全馬！）"
-              class="flex-1 border-2 border-slate-300 rounded-xl px-3 py-2 text-base font-bold outline-none focus:border-orange-500" />
-            <button onclick="launchNewSkyLantern()" class="bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white font-black px-5 py-2.5 rounded-xl shadow whitespace-nowrap transition">
-              🏮 點火施放天燈
-            </button>
-          </div>
-
-          <div class="bg-white border border-amber-200 rounded-2xl p-3.5 max-h-40 overflow-y-auto">
-            <div class="text-xs font-black text-amber-900 mb-2">📜 天燈祈福永久名錄（最新置頂）：</div>
-            <div id="lanternHistoryLog" class="space-y-1.5 text-sm"></div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-md">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="serif-title text-xl font-black text-[#082f49]">✨ 功德神蹟館・數位媽祖六大傳奇</h3>
-            <span class="seal-stamp text-xs px-2 py-0.5 rounded font-bold">點擊展開神蹟</span>
-          </div>
-          <div id="miracleAccordionBox" class="space-y-2.5"></div>
-        </div>
-      </div>
-    </main>
-
-    <footer class="text-center text-white/90 text-xs md:text-sm font-bold py-4">
-      2026 GEG天后宮｜獻給我們最敬愛的 Google 界媽祖娘娘 葉中如 Ruth 老師 12/08 生日快樂 🎂✨
-    </footer>
-  </div>
-
-  <!-- ================= 全站通用燈箱 Modal（放大檢視打卡牆與 Q 版合照） ================= -->
-  <div id="photoLightbox" style="display: none;" onclick="closePhotoLightbox()"
-    class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-2xl w-full p-4 shadow-2xl border-4 border-amber-400">
-      <img id="lightboxImg" src="" alt="放大預覽" class="w-full max-h-[70vh] object-contain rounded-2xl bg-slate-900 mb-3" />
-      <div class="flex items-center justify-between px-1">
-        <p id="lightboxCaption" class="font-black text-slate-800 text-base"></p>
-        <button onclick="closePhotoLightbox()" class="bg-slate-800 text-white font-bold px-4 py-1.5 rounded-xl text-sm">關閉 ✕</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       核心互動邏輯腳本（原生 JavaScript，嚴格採用 style.display 穩定切換）
-  ====================================================================== -->
-  <script>
-    const CONFIG = {
-      GAS_URL: "https://script.google.com/macros/s/AKfycby5dgEWKsp76qCxITjIoOgGAwO5KeDFr8fFo45CFlZwDTAglKwZEkrn0dsvDroGSi3PWA/exec",
-      FLOW_VIDEO_URL: "",
-      STORYBOOK_URL: ""
-    };
-
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    function ensureAudio() {
-      if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-      return audioCtx;
-    }
-
-    function playChime(freq = 660, duration = 0.18, type = "sine") {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      gain.gain.setValueAtTime(0.14, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + duration);
-    }
-
-    function playWoodClack() {
-      playChime(320, 0.09, "triangle");
-      setTimeout(() => playChime(440, 0.11, "triangle"), 95);
-    }
-
-    function playBirthdayMelody() {
-      const notes = [523, 523, 587, 523, 698, 659, 523, 523, 587, 523, 784, 698];
-      notes.forEach((n, idx) => {
-        setTimeout(() => playChime(n, 0.22, "triangle"), idx * 210);
-      });
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById("soundBtn").textContent = soundEnabled ? "🔊 音效開" : "🔇 音效關";
-      if (soundEnabled) playChime(880, 0.15);
-    }
-
-    function toggleViewportMode() {
-      const shell = document.getElementById("appShell");
-      const btn = document.getElementById("viewportBtn");
-      const isMobile = shell.classList.toggle("mobile-preview");
-      btn.textContent = isMobile ? "📱 手機模式" : "💻 筆電寬版";
-      playChime(620, 0.12);
-    }
-
-    function previewLocalHeroQ(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        document.getElementById("heroRuthImg").src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function switchTab(tabIndex) {
-      for (let i = 1; i <= 7; i++) {
-        const panel = document.getElementById("tabPanel-" + i);
-        const btn = document.getElementById("tabBtn-" + i);
-        if (panel) panel.style.display = (i === tabIndex) ? "block" : "none";
-        if (btn) {
-          if (i === tabIndex) btn.classList.add("active-tab");
-          else btn.classList.remove("active-tab");
-        }
-      }
-      playChime(580 + tabIndex * 40, 0.14);
-    }
-
-    // ================= 第 1 殿：點亮光明燈 =================
-    const lampStates = { 1: false, 2: false, 3: false };
-    function lightBlessingLamp(idx) {
-      lampStates[idx] = true;
-      const icon = document.getElementById("lampIcon-" + idx);
-      const status = document.getElementById("lampStatus-" + idx);
-      const card = document.getElementById("lampCard-" + idx);
-      icon.classList.remove("grayscale", "opacity-60");
-      icon.style.transform = "scale(1.18)";
-      status.textContent = "✨ 已點亮祈福聖光 ✨";
-      status.className = "inline-block bg-orange-600 text-white font-black text-sm px-4 py-1 rounded-full shadow";
-      card.classList.add("ring-4", "ring-amber-400");
-      playChime(740 + idx * 90, 0.25);
-
-      if (lampStates[1] && lampStates[2] && lampStates[3]) {
-        document.getElementById("allLampsMsg").style.display = "block";
-      }
-    }
-    function lightAllLamps() {
-      [1, 2, 3].forEach((n, i) => setTimeout(() => lightBlessingLamp(n), i * 180));
-    }
-
-    // ================= 第 2 殿：祈願表單 ＋ 皮克斯咒語 ＋ 自由上傳回憶打卡牆 =================
-    let currentUploadedPhotoBase64 = "";
-    let currentMemWallBase64 = "";
-
-    const DEFAULT_WISHES = [
-      {
-        name: "Martina",
-        hangout: "去台北看站立喜劇大笑一場",
-        message: "祝中如老師 12/08 生日快樂！我們一起去台北看站立喜劇笑到流眼淚！",
-        timestamp: "2026/12/08 壽星祝福",
-        photo: ""
-      },
-      {
-        name: "Sophie",
-        hangout: "開課：《財富自由才能優雅放生學生》投資理財班",
-        message: "謝謝中如老師總是溫暖守護大家，祝永遠 18 歲、電腦永遠乖乖不爆炸！",
-        timestamp: "2026/12/08 壽星祝福",
-        photo: ""
-      }
-    ];
-    let wishItems = [...DEFAULT_WISHES];
-
-    // 7 張經典回憶照片
-    const MEMORY_PHOTOS = [
-      { file: "IMG_3097.JPG", title: "GEG 研習滿滿能量時刻", likes: 28 },
-      { file: "IMG_3140.JPG", title: "中如老師溫暖領航分享", likes: 35 },
-      { file: "IMG_3152.JPG", title: "社群夥伴歡聚大合照", likes: 31 },
-      { file: "IMG_3346.JPG", title: "把複雜科技變簡單的魔法瞬間", likes: 42 },
-      { file: "IMG_4103.JPG", title: "全場笑聲不斷的精彩講堂", likes: 29 },
-      { file: "IMG_4110.JPG", title: "一起學習、彼此照亮的好夥伴", likes: 38 },
-      { file: "IMG_4155.JPG", title: "數位天后宮最美守護風景", likes: 46 }
-    ];
-
-    // 記錄動態上傳卡片按讚數
-    const dynamicPhotoLikes = {};
-
-    function quickPickHangout(text) {
-      document.getElementById("wishHangoutInput").value = text;
-      updateLivePixarPrompt();
-      playChime(720, 0.1);
-    }
-
-    function updateLivePixarPrompt() {
-      const userName = (document.getElementById("wishNameInput").value || "Sophie").trim();
-      const hangout = (document.getElementById("wishHangoutInput").value || "去台北看站立喜劇大笑一場").trim();
-
-      let sceneDesc = `兩人一起在「${hangout}」開心慶生互動，桌上或身旁有生日小蛋糕與溫暖燈光`;
-      if (hangout.includes("理財") || hangout.includes("財富") || hangout.includes("賺")) {
-        sceneDesc = `中如老師在超歡樂的「${hangout}」創意講堂擔任講師，黑板上有可愛上升曲線與金幣圖示，${userName}坐在台下眼睛發亮開心比讚`;
-      } else if (hangout.includes("馬拉松") || hangout.includes("運動") || hangout.includes("核心") || hangout.includes("PB")) {
-        sceneDesc = `兩人充滿活力背著「1208」號碼布一起在陽光賽道參與「${hangout}」，笑容燦爛一起比讚衝過慶生終點線`;
-      } else if (hangout.includes("開課") || hangout.includes("課") || hangout.includes("班")) {
-        sceneDesc = `中如老師在充滿 Google 四色元素的「${hangout}」未來感教室開心授課，電腦冒出愛心與星星絕不當機，${userName}在旁熱情鼓掌合照`;
-      }
-
-      const prompt = `請參考我上傳的兩張真人照片，保留兩人的臉部神韻與髮型特徵（其中一位是留著俐落黑色短髮、笑容親切燦爛、穿著黑白細直條紋無袖上衣與白色運動手錶的葉中如老師；另一位是我 ${userName}），創作成「皮克斯 3D 動畫電影風格（Pixar 3D cute character style）」的高畫質雙人 Q 版合照！場景設定：${sceneDesc}。背景點綴溫暖慶生彩帶與「Happy Birthday Ruth 12/08」字樣，明亮電影級光影，超可愛療癒！`;
-      document.getElementById("pixarPromptBox").value = prompt;
-    }
-
-    function copyPixarPrompt() {
-      const box = document.getElementById("pixarPromptBox");
-      navigator.clipboard.writeText(box.value).then(() => {
-        playChime(880, 0.18);
-        alert("✅ 皮克斯 3D 合照咒語已複製！\n\n記得先點左邊「📥 下載中如老師照」，再去 Gemini 同時上傳「您自己的照片＋中如老師照片」並貼上咒語生圖喔！");
-      });
-    }
-
-    // 圖片壓縮共用工具（壓至 800px 清晰秒傳）
-    function compressImageFile(file, callback) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const maxDim = 800;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function previewWishPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      compressImageFile(file, function(base64) {
-        currentUploadedPhotoBase64 = base64;
-        document.getElementById("wishPhotoPreviewImg").src = base64;
-        document.getElementById("wishPhotoPreviewWrap").style.display = "flex";
-        playChime(760, 0.15);
-      });
-    }
-
-    function clearWishPhoto() {
-      currentUploadedPhotoBase64 = "";
-      document.getElementById("wishPhotoInput").value = "";
-      document.getElementById("wishPhotoPreviewWrap").style.display = "none";
-    }
-
-    // 展開／收合下方打卡牆專屬上傳面板
-    function toggleMemoryUploadBox() {
-      const box = document.getElementById("memoryUploadBox");
-      const isHidden = (box.style.display === "none");
-      box.style.display = isHidden ? "block" : "none";
-      if (isHidden) playChime(740, 0.14);
-    }
-
-    function previewMemWallFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      compressImageFile(file, function(base64) {
-        currentMemWallBase64 = base64;
-        document.getElementById("memWallPreviewImg").src = base64;
-        document.getElementById("memWallPreviewWrap").style.display = "flex";
-        playChime(780, 0.15);
-      });
-    }
-
-    // 從下方「回憶打卡牆」直接上傳照片上牆＋同步存進雲端試算表與雲端硬碟
-    async function submitMemoryWallPhoto(event) {
-      event.preventDefault();
-      if (!currentMemWallBase64) {
-        alert("請先點選「🖼️ 點此選擇要上牆的照片」選取一張照片喔！");
-        return;
-      }
-      const btn = document.getElementById("memWallSubmitBtn");
-      const name = document.getElementById("memWallNameInput").value.trim() || "Sophie";
-      const caption = document.getElementById("memWallCaptionInput").value.trim() || "與中如老師的美好回憶 ✨";
-      const photoCopy = currentMemWallBase64;
-
-      btn.disabled = true;
-      btn.textContent = "⏳ 正在貼上打卡牆並同步雲端...";
-
-      const payload = {
-        name: name,
-        hangout: "📸 回憶打卡牆投稿",
-        message: caption,
-        photo: photoCopy
-      };
-
-      // 立即更新前端打卡牆與祝福榜
-      wishItems.unshift({
-        name: name,
-        hangout: "📸 回憶打卡牆投稿",
-        message: caption,
-        photo: photoCopy,
-        timestamp: "剛剛貼上打卡牆 ✨"
-      });
-      renderWishFeed();
-      renderMemoryWall();
-
-      try {
-        await fetch(CONFIG.GAS_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        playChime(880, 0.25);
-        alert("🎉 照片已成功貼上「回憶打卡照片牆」最前排，並同步備份至雲端硬碟囉！");
-        document.getElementById("memWallCaptionInput").value = "";
-        document.getElementById("memWallFileInput").value = "";
-        currentMemWallBase64 = "";
-        document.getElementById("memWallPreviewWrap").style.display = "none";
-        document.getElementById("memoryUploadBox").style.display = "none";
-        setTimeout(fetchGasWishes, 1500);
-      } catch (err) {
-        fetch(CONFIG.GAS_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        alert("🎉 照片已貼上打卡牆並送出至雲端！");
-        document.getElementById("memoryUploadBox").style.display = "none";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "🚀 立即貼上打卡牆";
-      }
-    }
-
-    function renderWishFeed() {
-      const box = document.getElementById("wishFeedList");
-      document.getElementById("wishTotalCount").textContent = wishItems.length;
-      box.innerHTML = wishItems.map((item) => {
-        const safeName = escapeHtml(item.name || "Sophie");
-        const safeHangout = escapeHtml(item.hangout || item.place || "");
-        const safeMsg = escapeHtml(item.message || item.wish || "");
-        const photoSrc = item.photo || "";
-        const safeDrive = (item.driveUrl || "").replace(/'/g, "\\'");
-        return `
-          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 shadow-sm">
-            <div class="flex items-center justify-between mb-1">
-              <span class="font-black text-[#082f49] text-base">🌟 ${safeName}</span>
-              <span class="text-[11px] text-slate-500 font-bold">${escapeHtml(String(item.timestamp || "剛剛"))}</span>
-            </div>
-            ${safeHangout ? `<div class="inline-block bg-orange-100 text-orange-900 text-xs font-black px-2.5 py-0.5 rounded-full mb-1.5">🎯 ${safeHangout}</div>` : ""}
-            <p class="text-slate-800 text-sm font-medium leading-relaxed">${safeMsg}</p>
-            ${photoSrc ? `
-              <div class="mt-2">
-                <img src="${photoSrc}" onerror="handleCloudPhotoError(this, '${safeDrive}')" alt="${safeName}的合照"
-                  onclick="openPhotoLightbox(this.src, '${safeName}：${safeMsg}')"
-                  class="cursor-pointer w-full max-h-48 object-contain rounded-xl border-2 border-amber-300 bg-white p-1 hover:opacity-95 transition" />
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function fetchGasWishes() {
-      const badge = document.getElementById("gasSyncBadge");
-      try {
-        badge.textContent = "🔄 正在同步雲端祝福與照片牆...";
-        const res = await fetch(CONFIG.GAS_URL + "?t=" + Date.now());
-        const json = await res.json();
-        const remoteList = json.data || json.wishes || [];
-        if (Array.isArray(remoteList) && remoteList.length > 0) {
-          wishItems = [...remoteList, ...DEFAULT_WISHES];
-          remoteList.slice().reverse().forEach(r => {
-            if (r.name && (r.message || r.hangout)) {
-              addLanternDataOnly(r.name, r.message || r.hangout);
-            }
-          });
-          renderSkyLanterns();
-        }
-        renderWishFeed();
-        renderMemoryWall();
-        badge.textContent = "✅ 已同步雲端試算表（共 " + wishItems.length + " 份祝福）";
-      } catch (err) {
-        renderWishFeed();
-        renderMemoryWall();
-        badge.textContent = "☁️ 雲端祈願連線就緒";
-      }
-    }
-
-    async function submitWishForm(event) {
-      event.preventDefault();
-      const btn = document.getElementById("submitWishBtn");
-      const name = document.getElementById("wishNameInput").value.trim() || "Sophie";
-      const hangout = document.getElementById("wishHangoutInput").value.trim();
-      const message = document.getElementById("wishMsgInput").value.trim();
-      const localPhotoCopy = currentUploadedPhotoBase64;
-
-      btn.disabled = true;
-      btn.textContent = "⏳ 正在傳送祝福與合照至 Google 試算表與打卡牆...";
-
-      const payload = {
-        name: name,
-        hangout: hangout,
-        message: message,
-        photo: localPhotoCopy
-      };
-
-      wishItems.unshift({
-        name: name,
-        hangout: hangout,
-        message: message,
-        photo: localPhotoCopy,
-        timestamp: "剛剛送出 ✨"
-      });
-      renderWishFeed();
-      renderMemoryWall();
-      addLanternDataOnly(name, `${hangout}｜${message}`);
-      renderSkyLanterns();
-
-      try {
-        await fetch(CONFIG.GAS_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        playChime(880, 0.25);
-        alert("🎉 太棒了！您的生日祝福與合照已成功寫入雲端試算表、同步登上【回憶打卡照片牆】，並在【7. 天燈與神蹟堂】升起了正中央祈福天燈！");
-        document.getElementById("wishMsgInput").value = "";
-        clearWishPhoto();
-        setTimeout(fetchGasWishes, 1500);
-      } catch (err) {
-        fetch(CONFIG.GAS_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        alert("🎉 祝福已送出至雲端後台與打卡牆！");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "💌 送出祝福與合照（同步寫入雲端、登上打卡牆＆施放祈福天燈）";
-      }
-    }
-
-    window.handleMemoryImgError = function(img, title) {
-      if (!img.dataset.triedLower) {
-        img.dataset.triedLower = "1";
-        img.src = img.src.replace(/\.JPG$/, ".jpg");
-      } else {
-        img.onerror = null;
-        img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
-            <rect width="400" height="260" fill="#fef3c7"/>
-            <circle cx="200" cy="110" r="48" fill="#fbbf24"/>
-            <text x="200" y="122" font-size="42" text-anchor="middle">📸</text>
-            <text x="200" y="205" font-size="18" font-weight="bold" fill="#78350f" text-anchor="middle">${title}</text>
-          </svg>
-        `);
-      }
-    };
-
-    // 渲染回憶打卡牆：自動把所有雲端／剛上傳的照片排在最前面 ＋ 7 張經典回憶照
-    function renderMemoryWall() {
-      const grid = document.getElementById("memoryWallGrid");
-
-      const userCardsHtml = wishItems
-        .filter(item => item.photo && String(item.photo).trim() !== "")
-        .map((item, uIdx) => {
-          const safeName = escapeHtml(item.name || "Sophie");
-          const safeTitle = escapeHtml(item.message || item.hangout || "慶生快樂合照");
-          const safeDrive = (item.driveUrl || "").replace(/'/g, "\\'");
-          const key = "u_" + uIdx + "_" + safeName;
-          if (!dynamicPhotoLikes[key]) dynamicPhotoLikes[key] = 18 + (uIdx % 7);
-
-          return `
-            <div class="bg-white border-2 border-orange-400 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group relative">
-              <span class="absolute top-2 left-2 z-10 bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow border border-white">
-                ✨ ${safeName} 投稿
-              </span>
-              <div class="h-52 overflow-hidden bg-amber-50/50 cursor-pointer flex items-center justify-center">
-                <img src="${item.photo}" onerror="handleCloudPhotoError(this, '${safeDrive}')" alt="${safeTitle}"
-                  onclick="openPhotoLightbox(this.src, '${safeName}：${safeTitle}')"
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              </div>
-              <div class="p-3 flex items-center justify-between gap-2">
-                <span class="font-black text-slate-800 text-sm truncate" title="${safeTitle}">${safeTitle}</span>
-                <button type="button" onclick="likeDynamicCard('${key}')"
-                  class="shrink-0 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-black px-2.5 py-1 rounded-full transition">
-                  ❤️ <span id="dynLike-${key}">${dynamicPhotoLikes[key]}</span>
-                </button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-      const classicCardsHtml = MEMORY_PHOTOS.map((item, idx) => `
-        <div class="bg-white border-2 border-amber-200 rounded-2xl overflow-hidden shadow hover:shadow-xl transition group">
-          <div class="h-52 overflow-hidden bg-slate-100 cursor-pointer">
-            <img src="${item.file}" onerror="handleMemoryImgError(this, '${item.title}')" alt="${item.title}"
-              onclick="openPhotoLightbox(this.src, '${item.title}')"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-          </div>
-          <div class="p-3 flex items-center justify-between gap-2">
-            <span class="font-black text-slate-800 text-sm truncate">${item.title}</span>
-            <button type="button" onclick="likeMemoryCard(${idx})"
-              class="shrink-0 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-black px-2.5 py-1 rounded-full transition">
-              ❤️ <span id="memLikeNum-${idx}">${item.likes}</span>
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      grid.innerHTML = userCardsHtml + classicCardsHtml;
-    }
-
-    function likeDynamicCard(key) {
-      dynamicPhotoLikes[key] = (dynamicPhotoLikes[key] || 18) + 1;
-      const el = document.getElementById("dynLike-" + key);
-      if (el) el.textContent = dynamicPhotoLikes[key];
-      playChime(820, 0.12);
-    }
-
-    function likeMemoryCard(idx) {
-      MEMORY_PHOTOS[idx].likes += 1;
-      document.getElementById("memLikeNum-" + idx).textContent = MEMORY_PHOTOS[idx].likes;
-      playChime(820, 0.12);
-    }
-
-    function openPhotoLightbox(src, caption) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxCaption").textContent = caption || "";
-      document.getElementById("photoLightbox").style.display = "flex";
-    }
-    function closePhotoLightbox() {
-      document.getElementById("photoLightbox").style.display = "none";
-    }
-
-    // ================= 第 3 殿：奇幻之旅微電影舞台 =================
-    function renderFlowMovieStage() {
-      const box = document.getElementById("flowMovieStage");
-      if (CONFIG.FLOW_VIDEO_URL) {
-        box.innerHTML = `
-          <div class="aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border-2 border-amber-400 shadow-2xl">
-            <iframe src="${CONFIG.FLOW_VIDEO_URL}" class="w-full h-full" allowfullscreen></iframe>
-          </div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="max-w-2xl mx-auto py-6">
-            <div class="inline-block bg-amber-400 text-slate-950 font-black text-xs px-3 py-1 rounded-full mb-3">GOOGLE FLOW AI CINEMA</div>
-            <div class="text-6xl mb-3">🎬✨</div>
-            <h3 class="serif-title text-2xl md:text-3xl font-black text-amber-300 mb-3">《中如老師的奇幻慶生之旅》熱烈募集中！</h3>
-            <p class="text-slate-200 text-base md:text-lg leading-relaxed mb-5">
-              我們正在收集大家在【2. 祈願打卡牆】上傳的<strong>皮克斯 3D Q 版雙人合照与回憶照</strong>，即將化為奇幻微電影獻給中如老師！快去上傳您的合照成為電影主角之一吧！
-            </p>
-            <button onclick="switchTab(2)" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black px-7 py-3 rounded-2xl shadow-lg transition">
-              💌 立即前往第 2 殿上傳我的合照 ➔
-            </button>
-          </div>
-        `;
-      }
-    }
-
-    // ================= 第 4 殿：3D 精裝互動繪本閣 =================
-    const STORYBOOK_PAGES = [
-      {
-        emoji: "🏮🌊",
-        title: "第一章｜數位海岸邊的溫暖燈塔",
-        text: "在資訊奔流的時代裡，每當老師們對著教室電腦嘆氣、擔心下一秒螢幕又要卡住時，遠方總會亮起一道溫柔又堅定的暖橘色光芒——那是葉中如 Ruth 老師守護的 GEG 天后宮燈塔。"
-      },
-      {
-        emoji: "💻🛡️",
-        title: "第二章｜「放心點下去，電腦不會爆炸！」",
-        text: "中如老師總是笑咪咪地說出那句最具魔力的定心咒語：「別怕，電腦不會爆炸！」原本令人畏懼的新科技，在她清晰又幽默的拆解下，變成了人人都能輕鬆上手的教學神隊友。"
-      },
-      {
-        emoji: "🎤🥂",
-        title: "第三章｜台北站立喜劇與咖啡香的約定",
-        text: "走出忙碌的研習講台，夥伴們最想跟中如老師一起去 hangout！Martina 老師約好要帶老師去台北看站立喜劇開懷大笑，Sophie 與夥伴們也準備好手沖咖啡，聊遍生活裡最真實的快樂。"
-      },
-      {
-        emoji: "🏃‍♀️💰",
-        title: "第四章｜破 PB 馬拉松與優雅放生學",
-        text: "除了數位神技，大家還瘋狂敲碗中如老師開授《氣到內傷不如跑馬拉松》與《財富自由才能優雅放生學生》特訓班！因為中如老師教會我們：先照顧好身心與生活，才能走得長遠又瀟灑。"
-      },
-      {
-        emoji: "🌱🤝",
-        title: "第五章｜一個人走得快，一群人走得遠",
-        text: "在 GEG 社群裡，沒有高高在上的距離，只有無私分享的溫暖。從一張表單到萬人共學，中如老師用行動串起全臺熱血教師，讓每一間教室都長出了創新的翅膀。"
-      },
-      {
-        emoji: "🎂🏮",
-        title: "終章｜12/08 聖誕千秋・永遠 18 歲生日快樂！",
-        text: "12 月 8 日這一天，全臺老師點亮光明燈、吹熄 18 歲生日蠟燭，將滿載感謝的天燈升上星空。親愛的中如老師，謝謝您成為大家生命中的貴人，祝您生日快樂、健康自在、心想事成！"
-      }
-    ];
-    let currentBookPage = 0;
-
-    function renderStorybookPage() {
-      const page = STORYBOOK_PAGES[currentBookPage];
-      document.getElementById("bookPageIndicator").textContent = `第 ${currentBookPage + 1} / ${STORYBOOK_PAGES.length} 頁`;
-      document.getElementById("bookPageTitle").textContent = page.title;
-      document.getElementById("bookPageText").textContent = page.text;
-      document.getElementById("bookIllustrationPane").innerHTML = `
-        <div class="text-7xl md:text-8xl mb-4 drop-shadow">${page.emoji}</div>
-        <div class="bg-white/90 border-2 border-amber-300 rounded-2xl px-4 py-2 text-center shadow">
-          <span class="serif-title font-black text-[#082f49] text-base">${page.title}</span>
-        </div>
-      `;
-      document.getElementById("prevBookBtn").disabled = (currentBookPage === 0);
-      document.getElementById("prevBookBtn").style.opacity = (currentBookPage === 0) ? "0.4" : "1";
-      document.getElementById("nextBookBtn").disabled = (currentBookPage === STORYBOOK_PAGES.length - 1);
-      document.getElementById("nextBookBtn").style.opacity = (currentBookPage === STORYBOOK_PAGES.length - 1) ? "0.4" : "1";
-
-      document.getElementById("bookDots").innerHTML = STORYBOOK_PAGES.map((_, idx) =>
-        `<span class="w-2.5 h-2.5 rounded-full ${idx === currentBookPage ? 'bg-orange-600 scale-125' : 'bg-amber-300'} inline-block transition"></span>`
-      ).join("");
-
-      if (CONFIG.STORYBOOK_URL) {
-        document.getElementById("externalStorybookLinkWrap").innerHTML =
-          `<a href="${CONFIG.STORYBOOK_URL}" target="_blank" class="bg-orange-600 text-white font-black px-4 py-2 rounded-xl text-sm shadow">📖 開啟完整外連繪本 ↗</a>`;
-      }
-    }
-
-    function turnBookPage(delta) {
-      const next = currentBookPage + delta;
-      if (next < 0 || next >= STORYBOOK_PAGES.length) return;
-      currentBookPage = next;
-      renderStorybookPage();
-      playChime(640 + currentBookPage * 45, 0.14);
-    }
-
-    // ================= 第 5 殿：三款 3D 生日蛋糕 ＋ 吹氣飄出祝福語彈幕 =================
-    let selectedCakeStyle = "cream";
-    let targetCakeAge = 18;
-    let candlesState = [];
-    let micStream = null;
-    let micAnimId = null;
-
-    const BLOW_BLESSINGS = [
-      "🎂 祝中如老師永遠 18 歲！",
-      "💻 全臺教室電腦乖乖不爆炸！",
-      "🎤 跟 Martina 去台北看站立喜劇笑翻天！",
-      "🏃‍♀️ 馬拉松輕鬆破 PB、膝蓋超強健！",
-      "💰 財富自由優雅放生調皮學生！",
-      "☕ 天天都有好咖啡與好心情！",
-      "✨ Google 界媽祖娘娘神力滿滿！",
-      "🌟 研習場場秒殺、Wi-Fi 永遠滿格！",
-      "💖 Sophie 與全臺老師永遠愛您！",
-      "🍑 福如東海、壽比南山、天天開心！"
-    ];
-
-    function selectCakeStyle(style) {
-      selectedCakeStyle = style;
-      ["cream", "lotus", "peach"].forEach(k => {
-        const btn = document.getElementById("cakeStyleBtn-" + k);
-        if (k === style) {
-          btn.className = "cake-opt-btn bg-[#2b2820] border-2 border-amber-400 rounded-2xl p-3.5 text-center transition shadow-lg";
-        } else {
-          btn.className = "cake-opt-btn bg-[#222738] border-2 border-slate-700 rounded-2xl p-3.5 text-center transition";
-        }
-      });
-      playChime(700, 0.12);
-    }
-
-    function adjustCakeAge(delta) {
-      targetCakeAge = Math.max(1, Math.min(36, targetCakeAge + delta));
-      document.getElementById("setupAgeDisplay").textContent = targetCakeAge;
-      document.getElementById("setupCandleCountText").textContent = targetCakeAge;
-      playChime(600, 0.08);
-    }
-
-    function startCandleStage() {
-      document.getElementById("cakeSetupView").style.display = "none";
-      document.getElementById("cakeBlowStage").style.display = "flex";
-      document.getElementById("stageAgeTitle").textContent = targetCakeAge;
-      document.getElementById("totalCandleText").textContent = targetCakeAge;
-      resetCandles();
-      initMicBlowListener();
-    }
-
-    function backToCakeSetup() {
-      stopMicListener();
-      document.getElementById("cakeBlowStage").style.display = "none";
-      document.getElementById("cakeSetupView").style.display = "block";
-    }
-
-    function resetCandles() {
-      candlesState = Array.from({ length: targetCakeAge }, () => true);
-      document.getElementById("reblowCelebrateBtn").style.display = "none";
-      document.getElementById("stageSubPrompt").innerHTML = "請先許個願，再對著麥克風大口吹氣（或點擊右上角吹氣鈕）...";
-      document.getElementById("stageSubPrompt").className = "text-slate-300 text-base md:text-lg font-bold mb-2";
-      updateCandleProgressUI();
-      render3DCakeWithCandles();
-    }
-
-    function render3DCakeWithCandles() {
-      const container = document.getElementById("cakeSvgContainer");
-      let cakeBodySvg = "";
-
-      if (selectedCakeStyle === "cream") {
-        cakeBodySvg = `
-          <ellipse cx="190" cy="246" rx="138" ry="22" fill="#94a3b8"/>
-          <ellipse cx="190" cy="242" rx="132" ry="18" fill="#cbd5e1"/>
-          <path d="M74,158 L74,226 A116,22 0 0,0 306,226 L306,158 Z" fill="#fde68a"/>
-          <path d="M74,188 A116,20 0 0,0 306,188 L306,202 A116,20 0 0,1 74,202 Z" fill="#dc2626"/>
-          <path d="M74,182 A116,20 0 0,0 306,182 L306,190 A116,20 0 0,1 74,190 Z" fill="#ffffff"/>
-          <ellipse cx="190" cy="158" rx="116" ry="26" fill="#fffbeb" stroke="#f8fafc" stroke-width="3"/>
-          ${Array.from({length: 13}, (_, i) => `<circle cx="${82 + i * 18}" cy="${232 + Math.sin(i)*2}" r="8" fill="#ffffff"/>`).join("")}
-          ${Array.from({length: 11}, (_, i) => `<circle cx="${90 + i * 20}" cy="${166 + Math.sin(i)*3}" r="9" fill="#ffffff"/>`).join("")}
-        `;
-      } else if (selectedCakeStyle === "lotus") {
-        cakeBodySvg = `
-          <ellipse cx="190" cy="246" rx="138" ry="20" fill="#065f46"/>
-          <ellipse cx="190" cy="240" rx="126" ry="16" fill="#10b981"/>
-          ${[-90,-60,-30,0,30,60,90].map(dx => `
-            <path d="M${190+dx},236 Q${190+dx*1.25},172 ${190+dx*0.75},150 Q${190+dx*0.3},176 ${190+dx},236 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/>
-          `).join("")}
-          <ellipse cx="190" cy="198" rx="108" ry="38" fill="#fbcfe8" stroke="#f472b6" stroke-width="3"/>
-          <ellipse cx="190" cy="166" rx="98" ry="24" fill="#fce7f3"/>
-          <circle cx="190" cy="208" r="18" fill="#fbbf24"/>
-          <text x="190" y="214" text-anchor="middle" font-size="18" font-weight="900" fill="#78350f">福</text>
-        `;
-      } else {
-        cakeBodySvg = `
-          <ellipse cx="190" cy="246" rx="136" ry="20" fill="#991b1b" stroke="#fbbf24" stroke-width="3"/>
-          <ellipse cx="190" cy="242" rx="122" ry="15" fill="#b91c1c" stroke="#fde047" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <path d="M82,226 Q42,198 62,174 Q92,184 102,218 Z" fill="#10b981"/>
-          <path d="M298,226 Q338,198 318,174 Q288,184 278,218 Z" fill="#10b981"/>
-          <defs>
-            <radialGradient id="peachGrad" cx="50%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#fda4af"/>
-              <stop offset="55%" stop-color="#fbcfe8"/>
-              <stop offset="100%" stop-color="#fde68a"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="190" cy="194" rx="112" ry="46" fill="url(#peachGrad)"/>
-          <ellipse cx="190" cy="160" rx="96" ry="22" fill="#ffe4e6"/>
-          <circle cx="190" cy="214" r="18" fill="#d97706" stroke="#fde047" stroke-width="2"/>
-          <text x="190" y="221" text-anchor="middle" font-size="20" font-weight="900" fill="#451a03">壽</text>
-        `;
-      }
-
-      const colors = ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6"];
-      const count = candlesState.length;
-      const candlesSvg = candlesState.map((isLit, idx) => {
-        const row = idx % 2;
-        const spread = Math.min(180, count * 10);
-        const x = 190 - spread / 2 + (count === 1 ? 0 : (idx / (count - 1)) * spread);
-        const y = (row === 0 ? 106 : 116);
-        const stripeColor = colors[idx % colors.length];
-        return `
-          <g onclick="blowSingleCandle(${idx})" class="cursor-pointer">
-            ${isLit ? `
-              <g class="candle-flame" style="transform-origin: ${x}px ${y}px;">
-                <ellipse cx="${x}" cy="${y - 12}" rx="10" ry="16" fill="rgba(251,191,36,0.35)"/>
-                <path d="M${x},${y - 26} Q${x + 8},${y - 10} ${x},${y - 2} Q${x - 8},${y - 10} ${x},${y - 26} Z" fill="#f97316"/>
-                <path d="M${x},${y - 20} Q${x + 4},${y - 9} ${x},${y - 3} Q${x - 4},${y - 9} ${x},${y - 20} Z" fill="#fef08a"/>
-              </g>
-            ` : `
-              <path d="M${x},${y - 4} Q${x - 4},${y - 14} ${x + 3},${y - 22}" fill="none" stroke="#94a3b8" stroke-width="1.8" opacity="0.7"/>
-            `}
-            <line x1="${x}" y1="${y - 3}" x2="${x}" y2="${y + 2}" stroke="#334155" stroke-width="2"/>
-            <rect x="${x - 4.5}" y="${y + 2}" width="9" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-            <path d="M${x - 4.5},${y + 10} L${x + 4.5},${y + 4} L${x + 4.5},${y + 11} L${x - 4.5},${y + 17} Z" fill="${stripeColor}"/>
-            <path d="M${x - 4.5},${y + 24} L${x + 4.5},${y + 18} L${x + 4.5},${y + 25} L${x - 4.5},${y + 31} Z" fill="${stripeColor}"/>
-            <path d="M${x - 4.5},${y + 38} L${x + 4.5},${y + 32} L${x + 4.5},${y + 39} L${x - 4.5},${y + 45} Z" fill="${stripeColor}"/>
-          </g>
-        `;
-      }).join("");
-
-      container.innerHTML = `
-        <svg viewBox="0 0 380 272" class="w-full max-w-[400px] drop-shadow-2xl select-none">
-          ${cakeBodySvg}
-          ${candlesSvg}
-        </svg>
-      `;
-    }
-
-    function spawnFloatingBlessing() {
-      const box = document.getElementById("blessingDanmakuBox");
-      const el = document.createElement("div");
-      const text = BLOW_BLESSINGS[Math.floor(Math.random() * BLOW_BLESSINGS.length)];
-      const offsetX = 35 + Math.random() * 30;
-      el.className = "floating-blessing bg-amber-400 text-slate-950 font-black text-sm md:text-base px-4 py-1.5 rounded-full shadow-lg border-2 border-white";
-      el.style.left = offsetX + "%";
-      el.style.top = "10px";
-      el.textContent = text;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 2900);
-    }
-
-    function blowSingleCandle(idx) {
-      if (!candlesState[idx]) return;
-      candlesState[idx] = false;
-      spawnFloatingBlessing();
-      playChime(520 + idx * 20, 0.1);
-      render3DCakeWithCandles();
-      updateCandleProgressUI();
-    }
-
-    function blowCandlesBatch(num = 2) {
-      const litIndices = candlesState.map((v, i) => v ? i : -1).filter(i => i !== -1);
-      if (litIndices.length === 0) return;
-      for (let k = 0; k < Math.min(num, litIndices.length); k++) {
-        const pick = litIndices.splice(Math.floor(Math.random() * litIndices.length), 1)[0];
-        candlesState[pick] = false;
-      }
-      spawnFloatingBlessing();
-      playChime(600, 0.12);
-      render3DCakeWithCandles();
-      updateCandleProgressUI();
-    }
-
-    function updateCandleProgressUI() {
-      const blown = candlesState.filter(v => !v).length;
-      const total = candlesState.length;
-      document.getElementById("blownCountText").textContent = blown;
-      document.getElementById("blownProgressBar").style.width = Math.round((blown / total) * 100) + "%";
-
-      if (blown === total && total > 0) {
-        const sub = document.getElementById("stageSubPrompt");
-        sub.innerHTML = `🎉 <span class="text-amber-400 font-black">${total} 歲生日快樂！願望全部成真！</span> 🎉`;
-        document.getElementById("reblowCelebrateBtn").style.display = "inline-block";
-        launchConfettiCelebration();
-        playBirthdayMelody();
-      }
-    }
-
-    function toggleSensitivityPanel() {
-      const box = document.getElementById("sensitivityBox");
-      box.style.display = (box.style.display === "none") ? "flex" : "none";
-    }
-
-    async function initMicBlowListener() {
-      stopMicListener();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const source = ctx.createMediaStreamSource(micStream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        source.connect(analyser);
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        let lastBlowTime = 0;
-
-        function detectLoop() {
-          analyser.getByteFrequencyData(data);
-          let sum = 0;
-          for (let i = 0; i < 30; i++) sum += data[i];
-          const avg = sum / 30;
-          const pct = Math.min(100, Math.round((avg / 140) * 100));
-          const bar = document.getElementById("windForceBar");
-          if (bar) bar.style.height = Math.max(6, pct) + "%";
-
-          const sens = Number(document.getElementById("micSensSlider").value || 35);
-          const threshold = 95 - sens;
-          const now = Date.now();
-          if (avg > threshold && now - lastBlowTime > 260) {
-            lastBlowTime = now;
-            blowCandlesBatch(2);
-          }
-          micAnimId = requestAnimationFrame(detectLoop);
-        }
-        detectLoop();
-      } catch (e) {}
-    }
-
-    function stopMicListener() {
-      if (micAnimId) cancelAnimationFrame(micAnimId);
-      if (micStream) {
-        micStream.getTracks().forEach(t => t.stop());
-        micStream = null;
-      }
-    }
-
-    function launchConfettiCelebration() {
-      const canvas = document.getElementById("confettiCanvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = canvas.offsetWidth || 900;
-      canvas.height = canvas.offsetHeight || 560;
-      const pieces = Array.from({ length: 110 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        w: 6 + Math.random() * 6,
-        h: 8 + Math.random() * 8,
-        vy: 2.5 + Math.random() * 3.5,
-        vx: -1.5 + Math.random() * 3,
-        color: ["#ef4444", "#3b82f6", "#fbbf24", "#10b981", "#ec4899"][Math.floor(Math.random() * 5)]
-      }));
-      let frames = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.w, p.h);
-        });
-        frames++;
-        if (frames < 1
