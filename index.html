@@ -310,55 +310,56 @@
       </div>
     </main>
 
-    <!-- ================= 第 4 殿：慶生繪本閣（直接內嵌專屬 Claude 互動繪本＋放大閱讀） ================= -->
+    <!-- ================= 第 4 殿：慶生繪本閣（3D 精裝互動繪本＋直達 Claude 原版繪本按鈕） ================= -->
     <main id="tabPanel-4" style="display:none" class="bg-[#fffbeb] border-[3px] border-[#0f172a] rounded-3xl p-5 md:p-6 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-200 pb-4 mb-5">
         <div class="flex items-center gap-3">
           <img src="GEG.png" onerror="errGeg(this)" alt="GEG" class="w-9 h-9 rounded-lg bg-white p-1 border border-amber-400" />
           <div>
-            <h2 class="serif-title text-2xl md:text-3xl font-black text-[#082f49]">📖 第四殿｜慶生繪本閣・專屬互動紀念繪本</h2>
-            <p class="text-slate-600 text-sm md:text-base">獻給 葉中如 Ruth 老師的專屬互動繪本，可直接於下方翻閱或點右側按鈕放大全螢幕欣賞 ✨</p>
+            <h2 class="serif-title text-2xl md:text-3xl font-black text-[#082f49]">📖 第四殿｜慶生繪本閣《數位海岸的守護光》</h2>
+            <p class="text-slate-600 text-sm md:text-base">可直接於下方 3D 精裝繪本翻頁閱讀，或點擊右側金色按鈕開啟 Claude 專屬原版互動繪本 ✨</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="toggleStorybookFullscreen()" id="fsStorybookBtn" class="bg-[#082f49] hover:bg-[#0c4a6e] text-amber-300 border border-amber-400 font-black text-sm px-4 py-2.5 rounded-xl shadow transition">
-            ⛶ 放大全螢幕閱讀
-          </button>
-          <a href="https://claude.ai/artifact/4EhaA53L1wnLW6zFfnzgQN" target="_blank" rel="noopener" class="bg-orange-600 hover:bg-orange-700 text-white font-black text-sm px-4 py-2.5 rounded-xl shadow transition">
-            📖 開啟新分頁獨立閱讀 ↗
-          </a>
+        <a href="https://claude.ai/artifact/4EhaA53L1wnLW6zFfnzgQN" target="_blank" rel="noopener" class="bg-gradient-to-r from-orange-600 via-red-600 to-amber-600 hover:from-orange-700 hover:to-red-700 text-white border-2 border-amber-300 font-black text-sm md:text-base px-5 py-2.5 rounded-xl shadow-lg transition transform hover:scale-105">
+          📖 開啟 Claude 專屬原版繪本（新分頁閱讀）↗
+        </a>
+      </div>
+
+      <!-- 主舞台：3D 精裝互動翻頁繪本（保證在所有手機、LINE 與電腦瀏覽器 100% 順暢顯示不空白！） -->
+      <div class="max-w-5xl mx-auto bg-amber-900 p-3 md:p-5 rounded-3xl shadow-2xl border-4 border-amber-950 mb-5">
+        <div class="bg-[#fffdf7] rounded-2xl border-2 border-amber-300 grid grid-cols-1 md:grid-cols-2 min-h-[380px] shadow-inner overflow-hidden">
+          <div id="bookIllustrationPane" class="bg-gradient-to-br from-amber-100 via-orange-50 to-sky-100 p-6 md:p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r-2 border-amber-200 text-center"></div>
+          <div class="p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center text-xs font-black text-amber-700 mb-3">
+                <span>2026 GEG天后宮・典藏紀念繪本</span>
+                <span id="bookPageIndicator" class="bg-amber-100 px-2.5 py-1 rounded-full">第 1 / 6 頁</span>
+              </div>
+              <h3 id="bookPageTitle" class="serif-title text-2xl font-black text-[#082f49] mb-4"></h3>
+              <p id="bookPageText" class="text-slate-700 text-lg leading-relaxed font-medium"></p>
+            </div>
+            <div class="flex items-center justify-between pt-5 mt-5 border-t border-amber-200">
+              <button type="button" onclick="turnBookPage(-1)" id="prevBookBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-black px-5 py-2.5 rounded-xl transition">⬅ 上一頁</button>
+              <div id="bookDots" class="flex gap-1.5"></div>
+              <button type="button" onclick="turnBookPage(1)" id="nextBookBtn" class="bg-orange-600 hover:bg-orange-700 text-white font-black px-5 py-2.5 rounded-xl shadow transition">下一頁 ➔</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 專屬繪本內嵌互動舞台 -->
-      <div id="storybookEmbedStage" class="max-w-5xl mx-auto bg-amber-900 p-2.5 md:p-4 rounded-3xl shadow-2xl border-4 border-amber-950 mb-6">
-        <div class="bg-white rounded-2xl overflow-hidden border-2 border-amber-300 relative">
-          <iframe
-            id="claudeStorybookFrame"
-            src="https://claude.ai/artifact/4EhaA53L1wnLW6zFfnzgQN"
-            title="2026 葉中如 Ruth 老師慶生專屬繪本"
-            class="w-full h-[560px] md:h-[680px] border-0 block"
-            allow="fullscreen; autoplay"
-            loading="lazy">
-          </iframe>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 text-amber-200 text-xs font-bold px-2 pt-2.5">
-          <span>💡 提示：若使用 LINE 內建瀏覽器無法直接顯示內嵌畫面，請點右上角「📖 開啟新分頁獨立閱讀 ↗」即可順暢瀏覽！</span>
-          <a href="https://claude.ai/artifact/4EhaA53L1wnLW6zFfnzgQN" target="_blank" rel="noopener" class="underline text-amber-300 hover:text-white">直達繪本原網址 ↗</a>
-        </div>
-      </div>
-
-      <!-- 典藏文字章節摘要版（雙重閱讀體驗） -->
-      <details class="max-w-5xl mx-auto bg-white border-2 border-amber-300 rounded-2xl p-4 shadow">
-        <summary class="cursor-pointer font-black text-[#082f49] text-base select-none">📜 展開文字版《數位海岸的守護光》六章節精選閱讀</summary>
-        <div class="mt-4 bg-[#fffdf7] rounded-2xl border-2 border-amber-200 grid grid-cols-1 md:grid-cols-2 min-h-[280px]">
-          <div id="bookIllustrationPane" class="bg-gradient-to-br from-amber-100 to-sky-100 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r-2 border-amber-200"></div>
-          <div class="p-6 flex flex-col justify-between">
-            <div><div class="flex justify-between text-xs font-black text-amber-700 mb-3"><span>2026 GEG天后宮・典藏繪本</span><span id="bookPageIndicator">第 1 / 6 頁</span></div><h3 id="bookPageTitle" class="serif-title text-2xl font-black text-[#082f49] mb-4"></h3><p id="bookPageText" class="text-slate-700 text-lg leading-relaxed font-medium"></p></div>
-            <div class="flex items-center justify-between pt-5 border-t border-amber-200"><button type="button" onclick="turnBookPage(-1)" id="prevBookBtn" class="bg-amber-100 text-amber-950 font-black px-5 py-2 rounded-xl">⬅ 上一頁</button><div id="bookDots" class="flex gap-1.5"></div><button type="button" onclick="turnBookPage(1)" id="nextBookBtn" class="bg-orange-600 text-white font-black px-5 py-2 rounded-xl">下一頁 ➔</button></div>
+      <!-- 專屬原版繪本直達傳送卡 -->
+      <div class="max-w-5xl mx-auto bg-gradient-to-r from-[#082f49] to-[#0f172a] border-2 border-amber-400 rounded-2xl p-4 md:p-5 text-white flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">✨</span>
+          <div>
+            <div class="font-black text-amber-300 text-base md:text-lg">還想欣賞 Claude 互動動畫版紀念繪本嗎？</div>
+            <div class="text-xs md:text-sm text-sky-200">因 Claude 平台安全保護限制外部內嵌，點擊右側按鈕即可直接於全螢幕新分頁開啟完整動畫版！</div>
           </div>
         </div>
-      </details>
+        <a href="https://claude.ai/artifact/4EhaA53L1wnLW6zFfnzgQN" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm px-5 py-2.5 rounded-xl shadow whitespace-nowrap transition">
+          🚀 立即前往 Claude 互動繪本 ↗
+        </a>
+      </div>
     </main>
 
     <!-- ================= 第 5 殿：吹蠟燭慶生 ================= -->
@@ -924,23 +925,14 @@
       btn.disabled = false; btn.textContent = "💌 送出祝福並投下一票（同步貼上打卡牆＆升起天燈）";
     }
 
-    // ================= 第 4 殿：繪本與全螢幕放大 =================
-    function toggleStorybookFullscreen() {
-      var stage = document.getElementById("storybookEmbedStage");
-      if (!stage) return;
-      try {
-        if (stage.requestFullscreen) stage.requestFullscreen().catch(function(){});
-      } catch (e) {}
-      playChime(760, 0.15);
-    }
-
+    // ================= 第 4 殿：3D 精裝互動繪本 =================
     var BOOK_PAGES = [
-      { emoji: "🏮🌊", title: "第一章｜數位海岸邊的溫暖燈塔", text: "每當老師們對著教室電腦嘆氣時，遠方總會亮起一道溫柔又堅定的暖橘色光芒——那是葉中如 Ruth 老師守護的 GEG 天后宮燈塔。" },
-      { emoji: "💻🛡️", title: "第二章｜「放心點下去，電腦不會爆炸！」", text: "中如老師總是笑咪咪地說出那句最具魔力的定心咒語：「別怕，電腦不會爆炸！」" },
-      { emoji: "🎤🥂", title: "第三章｜台北站立喜劇與咖啡香的約定", text: "夥伴們相約一起去台北看站立喜劇開懷大笑，喝手沖咖啡聊遍生活裡最真實的快樂。" },
-      { emoji: "🏃‍♀️💰", title: "第四章｜破 PB 馬拉松與優雅放生學", text: "大家瘋狂投票敲碗老師開授《氣到內傷不如跑馬拉松》與《財富自由才能優雅放生學生》特訓班！" },
-      { emoji: "🌱🤝", title: "第五章｜一個人走得快，一群人走得遠", text: "中如老師用行動串起全臺熱血教師，讓每一間教室都長出了創新的翅膀。" },
-      { emoji: "🎂🏮", title: "終章｜12/08 聖誕千秋・永遠 18 歲生日快樂！", text: "全臺老師點亮光明燈、獻上教學好禮、吹熄 18 歲蠟燭，將天燈升上滿版深藍星空！" }
+      { emoji: "🏮🌊", title: "第一章｜數位海岸邊的溫暖燈塔", text: "在資訊奔流的時代裡，每當老師們對著教室電腦嘆氣、擔心下一秒螢幕又要卡住時，遠方總會亮起一道溫柔又堅定的暖橘色光芒——那是葉中如 Ruth 老師守護的 GEG 天后宮燈塔。" },
+      { emoji: "💻🛡️", title: "第二章｜「放心點下去，電腦不會爆炸！」", text: "中如老師總是笑咪咪地說出那句最具魔力的定心咒語：「別怕，電腦不會爆炸！」原本令人畏懼的新科技，在她清晰又幽默的拆解下，變成了人人都能輕鬆上手的教學神隊友。" },
+      { emoji: "🎤🥂", title: "第三章｜台北站立喜劇與咖啡香的約定", text: "走出忙碌的研習講台，夥伴們相約一起去台北看站立喜劇開懷大笑，喝手沖咖啡聊遍生活裡最真實的快樂。" },
+      { emoji: "🏃‍♀️💰", title: "第四章｜破 PB 馬拉松與優雅放生學", text: "大家瘋狂投票敲碗老師開授《氣到內傷不如跑馬拉松》與《財富自由才能優雅放生學生》特訓班！因為老師教會我們：先照顧好身心與生活，才能走得長遠又瀟灑。" },
+      { emoji: "🌱🤝", title: "第五章｜一個人走得快，一群人走得遠", text: "在 GEG 社群裡沒有距離，只有無私分享的溫暖。中如老師用行動串起全臺熱血教師，讓每一間教室都長出了創新的翅膀。" },
+      { emoji: "🎂🏮", title: "終章｜12/08 聖誕千秋・永遠 18 歲生日快樂！", text: "12 月 8 日這一天，全臺老師點亮光明燈、獻上教學好禮、吹熄 18 歲生日蠟燭，將滿載感謝的天燈升上滿版深藍星空。祝中如老師生日快樂、健康自在、心想事成！" }
     ];
     var curBook = 0;
     function renderBook() {
@@ -948,7 +940,10 @@
       document.getElementById("bookPageIndicator").textContent = "第 " + (curBook + 1) + " / 6 頁";
       document.getElementById("bookPageTitle").textContent = p.title;
       document.getElementById("bookPageText").textContent = p.text;
-      document.getElementById("bookIllustrationPane").innerHTML = '<div class="text-7xl mb-3">' + p.emoji + '</div><div class="bg-white border-2 border-amber-300 rounded-2xl px-4 py-2 font-black text-[#082f49]">' + p.title + '</div>';
+      document.getElementById("bookIllustrationPane").innerHTML = '<div class="text-7xl md:text-8xl mb-4 drop-shadow">' + p.emoji + '</div><div class="bg-white/95 border-2 border-amber-300 rounded-2xl px-4 py-2 font-black text-[#082f49] shadow">' + p.title + '</div>';
+      document.getElementById("prevBookBtn").style.opacity = (curBook === 0) ? "0.4" : "1";
+      document.getElementById("nextBookBtn").style.opacity = (curBook === BOOK_PAGES.length - 1) ? "0.4" : "1";
+      document.getElementById("bookDots").innerHTML = BOOK_PAGES.map(function(_, i) { return '<span class="w-2.5 h-2.5 rounded-full ' + (i === curBook ? 'bg-orange-600 scale-125' : 'bg-amber-300') + ' inline-block"></span>'; }).join("");
     }
     function turnBookPage(d) { var n = curBook + d; if (n >= 0 && n < 6) { curBook = n; renderBook(); playChime(650 + n * 40, 0.12); } }
 
